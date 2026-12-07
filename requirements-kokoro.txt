@@ -1,0 +1,4 @@
+# Only needed when the payload has no audio_url (i.e. you want Kokoro TTS in the cloud).
+kokoro>=0.1.0
+soundfile>=0.12
+numpy>=1.24
