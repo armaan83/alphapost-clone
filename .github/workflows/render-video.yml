@@ -62,8 +62,13 @@ jobs:
             pip install -r requirements-kokoro.txt
           fi
 
-      - name: Verify ffmpeg (preinstalled on ubuntu-latest)
-        run: ffmpeg -version | head -1
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Verify ffmpeg
+        run: ffmpeg -hide_banner -filters | grep -E ' drawtext | subtitles ' | head -2
 
       - name: Render narration + MP4s
         run: python render.py --payload payload.json --outdir out
