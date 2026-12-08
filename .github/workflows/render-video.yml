@@ -1,5 +1,4 @@
 name: Render storyboard video
-
 on:
   workflow_dispatch:
     inputs:
