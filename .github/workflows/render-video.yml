@@ -1,4 +1,5 @@
 name: Render storyboard video
+
 on:
   workflow_dispatch:
     inputs:
@@ -27,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      # Agnes key stays in GitHub Secrets; the renderer creates the scene videos
+      # here (61s apart) so it can wait out the free shared queue for up to 25 min.
+      AGNES_KEY: ${{ secrets.AGNES_KEY }}
       TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
 
