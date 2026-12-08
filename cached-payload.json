@@ -1,0 +1,60 @@
+{
+  "title": "The Great Moon Hoax",
+  "tag": "cache-2026-12-08",
+  "narration": "Do you know what happened in 1835? An event on the Moon shocked humanity. An event people STILL remember today. August 25th, the news broke wide. The world's top astronomer made a discovery. A telescope revealed life on lunar soil. Winged bat-men and two-legged walking creatures. Oceans surrounded by giant red crystal mountains. Millions believed it. Whole nations wept. Yet behind it sat a calculated lie.",
+  "audio_url": "https://raw.githubusercontent.com/armaan83/alphapost-clone/main/narration.wav",
+  "style": "mystery",
+  "scene_duration": 6,
+  "scenes": [
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_9wUmIu0oI2FH6tfBTslksDLBDoc0Tlkq.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 1"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_5LvGbeljj07o5VGYMg497dCqUcMuYVwF.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 2"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_pr2qQb0IVaNJA51AoSKFNFgSOUfcz2Fu.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 3"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_qlwnFHL9mUCJbKhiNjNLw706NQAGUKgF.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 4"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_teSKFS01AoVI8N6jJbDPVkP8qFjMbdoM.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 5"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_LIOrKfRKHOAmd9TBqeyn03e3v5svgiOa.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 6"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_qlPFYrh3kGCOWI00Mv0cIbh5oEeexozQ.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 7"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_rYnF36AfGCbGgisLMeRFkaQwfg8iT3PO.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 8"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_55nv2WQ6nAiLescjVYa26XHfUjtfq8Vp.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 9"
+    },
+    {
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-v2.0/task_0Q8TBXFa2K4yUAgB3oexydtrcKHKlh6z.mp4",
+      "seconds": 6,
+      "overlay_text": "Scene 10"
+    }
+  ]
+}
