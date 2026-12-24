@@ -1,0 +1,2 @@
+# Only needed for the free fallback voice in translate.py (no API key).
+edge-tts>=6.1
