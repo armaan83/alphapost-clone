@@ -1,0 +1,19 @@
+{
+  "video_url": "https://drive.google.com/file/d/FILE_ID/view?usp=sharing",
+  "target_language": "ur",
+  "source_language": "auto",
+  "mode": "dub",
+  "voice_provider": "edge",
+  "voice": "Charon",
+  "voices": {
+    "1": "ur-PK-AsadNeural",
+    "2": "ur-PK-UzmaNeural"
+  },
+  "detect_speakers": true,
+  "speaker_count": 2,
+  "original_volume": 0,
+  "burn_subtitles": true,
+  "max_minutes": 45,
+  "chunk_seconds": 120,
+  "tts_batch_chars": 450
+}
