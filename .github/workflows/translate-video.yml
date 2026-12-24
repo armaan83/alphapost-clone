@@ -1,0 +1,410 @@
+name: Translate video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'Public video link (Google Drive "Anyone with the link" share link or direct MP4/MOV URL)'
+        required: false
+        type: string
+      target_language:
+        description: 'Target language code: ur, hi, bn, ar, es, fr, tr, id, en...'
+        required: false
+        default: 'ur'
+        type: string
+      mode:
+        description: 'dub = new AI voice + subtitles, subtitles = keep original voice, translated subtitles only'
+        required: false
+        type: choice
+        default: dub
+        options:
+          - dub
+          - subtitles
+      voice_provider:
+        description: 'Which voice engine to use for dubbing'
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - edge
+          - gemini
+          - kokoro
+      voice_1:
+        description: 'Voice for Speaker 1 (dropdown). Use voice_1_custom for any other voice ID'
+        required: false
+        type: choice
+        default: 'default'
+        options:
+          - 'default'
+          - 'en-US-AndrewNeural - English US male'
+          - 'en-US-AvaNeural - English US female'
+          - 'en-US-BrianNeural - English US male'
+          - 'en-US-EmmaNeural - English US female'
+          - 'en-GB-OliverNeural - English UK male'
+          - 'en-GB-HollieNeural - English UK female'
+          - 'en-IN-PrabhatNeural - English India male'
+          - 'en-IN-NeerjaNeural - English India female'
+          - 'ur-PK-AsadNeural - Urdu PK male'
+          - 'ur-IN-SalmanNeural - Urdu IN male'
+          - 'ur-PK-UzmaNeural - Urdu PK female'
+          - 'ur-IN-GulNeural - Urdu IN female'
+          - 'hi-IN-MadhurNeural - Hindi male'
+          - 'hi-IN-SwaraNeural - Hindi female'
+          - 'bn-BD-PradeepNeural - Bangla BD male'
+          - 'bn-BD-NabanitaNeural - Bangla BD female'
+          - 'bn-IN-BashkarNeural - Bangla IN male'
+          - 'bn-IN-TanishaaNeural - Bangla IN female'
+          - 'ar-SA-HamedNeural - Arabic SA male'
+          - 'ar-SA-ZariyahNeural - Arabic SA female'
+          - 'ar-EG-ShakirNeural - Arabic EG male'
+          - 'ar-EG-SalmaNeural - Arabic EG female'
+          - 'zh-CN-YunxiNeural - Chinese male'
+          - 'zh-CN-YunjianNeural - Chinese male'
+          - 'zh-CN-XiaoxiaoNeural - Chinese female'
+          - 'zh-CN-XiaoyiNeural - Chinese female'
+          - 'es-ES-AlvaroNeural - Spanish ES male'
+          - 'es-ES-XimenaNeural - Spanish ES female'
+          - 'es-MX-JorgeNeural - Spanish MX male'
+          - 'es-MX-DaliaNeural - Spanish MX female'
+          - 'fr-FR-YvesNeural - French male'
+          - 'fr-FR-YvetteNeural - French female'
+          - 'de-DE-ChristophNeural - German male'
+          - 'de-DE-TanjaNeural - German female'
+          - 'it-IT-DiegoNeural - Italian male'
+          - 'it-IT-IsabellaNeural - Italian female'
+          - 'pt-BR-AntonioNeural - Portuguese BR male'
+          - 'pt-BR-FranciscaNeural - Portuguese BR female'
+          - 'ru-RU-DmitryNeural - Russian male'
+          - 'ru-RU-SvetlanaNeural - Russian female'
+          - 'tr-TR-AhmetNeural - Turkish male'
+          - 'tr-TR-EmelNeural - Turkish female'
+          - 'id-ID-ArdiNeural - Indonesian male'
+          - 'id-ID-GadisNeural - Indonesian female'
+          - 'ms-MY-OsmanNeural - Malay male'
+          - 'ms-MY-YasminNeural - Malay female'
+          - 'vi-VN-NamMinhNeural - Vietnamese male'
+          - 'vi-VN-HoaiMyNeural - Vietnamese female'
+          - 'th-TH-NiwatNeural - Thai male'
+          - 'th-TH-PremwadeeNeural - Thai female'
+          - 'ja-JP-KeitaNeural - Japanese male'
+          - 'ja-JP-NanamiNeural - Japanese female'
+          - 'ko-KR-InJoonNeural - Korean male'
+          - 'ko-KR-SunHiNeural - Korean female'
+          - 'fa-IR-FaridNeural - Persian male'
+          - 'fa-IR-DilaraNeural - Persian female'
+          - 'ta-IN-ValluvarNeural - Tamil male'
+          - 'ta-IN-PallaviNeural - Tamil female'
+          - 'te-IN-MohanNeural - Telugu male'
+          - 'te-IN-ShrutiNeural - Telugu female'
+          - 'ml-IN-MidhunNeural - Malayalam male'
+          - 'ml-IN-SobhanaNeural - Malayalam female'
+          - 'gu-IN-NiranjanNeural - Gujarati male'
+          - 'gu-IN-DhwaniNeural - Gujarati female'
+          - 'mr-IN-ManoharNeural - Marathi male'
+          - 'mr-IN-AarohiNeural - Marathi female'
+          - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'am_michael - Kokoro English male - set voice_provider=kokoro'
+          - 'af_heart - Kokoro English female - set voice_provider=kokoro'
+          - 'gemini:Charon - Gemini male documentary - limited free quota'
+          - 'gemini:Puck - Gemini male upbeat - limited free quota'
+          - 'gemini:Kore - Gemini female firm - limited free quota'
+          - 'gemini:Aoede - Gemini female breezy - limited free quota'
+      voice_2:
+        description: 'Voice for Speaker 2 (dropdown). Anything other than none turns on speaker detection'
+        required: false
+        type: choice
+        default: 'none'
+        options:
+          - 'none'
+          - 'en-US-AndrewNeural - English US male'
+          - 'en-US-AvaNeural - English US female'
+          - 'en-US-BrianNeural - English US male'
+          - 'en-US-EmmaNeural - English US female'
+          - 'en-GB-OliverNeural - English UK male'
+          - 'en-GB-HollieNeural - English UK female'
+          - 'en-IN-PrabhatNeural - English India male'
+          - 'en-IN-NeerjaNeural - English India female'
+          - 'ur-PK-AsadNeural - Urdu PK male'
+          - 'ur-IN-SalmanNeural - Urdu IN male'
+          - 'ur-PK-UzmaNeural - Urdu PK female'
+          - 'ur-IN-GulNeural - Urdu IN female'
+          - 'hi-IN-MadhurNeural - Hindi male'
+          - 'hi-IN-SwaraNeural - Hindi female'
+          - 'bn-BD-PradeepNeural - Bangla BD male'
+          - 'bn-BD-NabanitaNeural - Bangla BD female'
+          - 'bn-IN-BashkarNeural - Bangla IN male'
+          - 'bn-IN-TanishaaNeural - Bangla IN female'
+          - 'ar-SA-HamedNeural - Arabic SA male'
+          - 'ar-SA-ZariyahNeural - Arabic SA female'
+          - 'ar-EG-ShakirNeural - Arabic EG male'
+          - 'ar-EG-SalmaNeural - Arabic EG female'
+          - 'zh-CN-YunxiNeural - Chinese male'
+          - 'zh-CN-YunjianNeural - Chinese male'
+          - 'zh-CN-XiaoxiaoNeural - Chinese female'
+          - 'zh-CN-XiaoyiNeural - Chinese female'
+          - 'es-ES-AlvaroNeural - Spanish ES male'
+          - 'es-ES-XimenaNeural - Spanish ES female'
+          - 'es-MX-JorgeNeural - Spanish MX male'
+          - 'es-MX-DaliaNeural - Spanish MX female'
+          - 'fr-FR-YvesNeural - French male'
+          - 'fr-FR-YvetteNeural - French female'
+          - 'de-DE-ChristophNeural - German male'
+          - 'de-DE-TanjaNeural - German female'
+          - 'it-IT-DiegoNeural - Italian male'
+          - 'it-IT-IsabellaNeural - Italian female'
+          - 'pt-BR-AntonioNeural - Portuguese BR male'
+          - 'pt-BR-FranciscaNeural - Portuguese BR female'
+          - 'ru-RU-DmitryNeural - Russian male'
+          - 'ru-RU-SvetlanaNeural - Russian female'
+          - 'tr-TR-AhmetNeural - Turkish male'
+          - 'tr-TR-EmelNeural - Turkish female'
+          - 'id-ID-ArdiNeural - Indonesian male'
+          - 'id-ID-GadisNeural - Indonesian female'
+          - 'ms-MY-OsmanNeural - Malay male'
+          - 'ms-MY-YasminNeural - Malay female'
+          - 'vi-VN-NamMinhNeural - Vietnamese male'
+          - 'vi-VN-HoaiMyNeural - Vietnamese female'
+          - 'th-TH-NiwatNeural - Thai male'
+          - 'th-TH-PremwadeeNeural - Thai female'
+          - 'ja-JP-KeitaNeural - Japanese male'
+          - 'ja-JP-NanamiNeural - Japanese female'
+          - 'ko-KR-InJoonNeural - Korean male'
+          - 'ko-KR-SunHiNeural - Korean female'
+          - 'fa-IR-FaridNeural - Persian male'
+          - 'fa-IR-DilaraNeural - Persian female'
+          - 'ta-IN-ValluvarNeural - Tamil male'
+          - 'ta-IN-PallaviNeural - Tamil female'
+          - 'te-IN-MohanNeural - Telugu male'
+          - 'te-IN-ShrutiNeural - Telugu female'
+          - 'ml-IN-MidhunNeural - Malayalam male'
+          - 'ml-IN-SobhanaNeural - Malayalam female'
+          - 'gu-IN-NiranjanNeural - Gujarati male'
+          - 'gu-IN-DhwaniNeural - Gujarati female'
+          - 'mr-IN-ManoharNeural - Marathi male'
+          - 'mr-IN-AarohiNeural - Marathi female'
+          - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'am_michael - Kokoro English male - set voice_provider=kokoro'
+          - 'af_heart - Kokoro English female - set voice_provider=kokoro'
+          - 'gemini:Charon - Gemini male documentary - limited free quota'
+          - 'gemini:Puck - Gemini male upbeat - limited free quota'
+          - 'gemini:Kore - Gemini female firm - limited free quota'
+          - 'gemini:Aoede - Gemini female breezy - limited free quota'
+      voice_1_custom:
+        description: 'OPTIONAL: exact voice ID overriding the voice_1 dropdown (e.g. ur-PK-AsadNeural)'
+        required: false
+        default: ''
+        type: string
+      voice_2_custom:
+        description: 'OPTIONAL: exact voice ID overriding the voice_2 dropdown'
+        required: false
+        default: ''
+        type: string
+      speaker_count:
+        description: 'Number of different speakers (e.g. 2). Leave 0 to auto (uses number of voices)'
+        required: false
+        default: '0'
+        type: string
+      source_language:
+        description: 'Spoken language of the video (auto or en, hi, ur...)'
+        required: false
+        default: auto
+        type: string
+      original_volume:
+        description: 'How loud the original audio stays under the new voice (0.0 = mute original completely)'
+        required: false
+        default: '0'
+        type: string
+      burn_subtitles:
+        description: 'Burn translated subtitles into the video'
+        required: false
+        type: boolean
+        default: true
+      payload_url:
+        description: 'OPTIONAL: public URL of a full JSON payload (overrides the fields above)'
+        required: false
+        type: string
+      tag:
+        description: 'Run tag used as the release tag (e.g. 2026-12-24)'
+        required: true
+        type: string
+      title:
+        description: 'Video title'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    # A 45-minute video can take a while to transcribe, voice and re-encode.
+    timeout-minutes: 360
+    env:
+      # Free Gemini key (same key used for Gemini text/TTS). The key never
+      # appears in the code - it comes from GitHub Secrets.
+      GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
+      GEMINI_TTS_KEY: ${{ secrets.GEMINI_TTS_KEY }}
+      GEMINI_TTS_KEYS: ${{ secrets.GEMINI_TTS_KEYS }}
+      TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+      TRANSLATE_MODELS: ${{ vars.TRANSLATE_MODELS }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build payload
+        env:
+          INPUT_VIDEO_URL: ${{ inputs.video_url }}
+          INPUT_PAYLOAD_URL: ${{ inputs.payload_url }}
+          INPUT_TARGET_LANGUAGE: ${{ inputs.target_language }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_VOICE_PROVIDER: ${{ inputs.voice_provider }}
+          INPUT_VOICE_1: ${{ inputs.voice_1 }}
+          INPUT_VOICE_2: ${{ inputs.voice_2 }}
+          INPUT_VOICE_1_CUSTOM: ${{ inputs.voice_1_custom }}
+          INPUT_VOICE_2_CUSTOM: ${{ inputs.voice_2_custom }}
+          INPUT_SPEAKER_COUNT: ${{ inputs.speaker_count }}
+          INPUT_SOURCE_LANGUAGE: ${{ inputs.source_language }}
+          INPUT_ORIGINAL_VOLUME: ${{ inputs.original_volume }}
+          INPUT_BURN_SUBTITLES: ${{ inputs.burn_subtitles }}
+        run: |
+          if [ -n "$INPUT_PAYLOAD_URL" ]; then
+            curl -sSL "$INPUT_PAYLOAD_URL" -o payload.json
+            echo "using payload from URL"
+          else
+            python - <<'PY'
+          import json, os
+          video_url = os.environ.get('INPUT_VIDEO_URL', '').strip()
+          if not video_url:
+              raise SystemExit('Fill in the video_url field (or payload_url).')
+          payload = {
+              'video_url': video_url,
+              'target_language': (os.environ.get('INPUT_TARGET_LANGUAGE') or 'ur').strip(),
+              'source_language': (os.environ.get('INPUT_SOURCE_LANGUAGE') or 'auto').strip(),
+              'mode': (os.environ.get('INPUT_MODE') or 'dub').strip().lower(),
+              'voice_provider': (os.environ.get('INPUT_VOICE_PROVIDER') or 'auto').strip().lower(),
+              'original_volume': float(os.environ.get('INPUT_ORIGINAL_VOLUME') or '0'),
+              'burn_subtitles': (os.environ.get('INPUT_BURN_SUBTITLES') or 'true').strip().lower() == 'true',
+          }
+          def pick_voice(raw):
+              value = (raw or '').strip()
+              if not value:
+                  return ''
+              token = value.split()[0].strip()
+              if token.lower() in ('default', 'none'):
+                  return ''
+              return token
+          voice_1 = pick_voice(os.environ.get('INPUT_VOICE_1_CUSTOM') or os.environ.get('INPUT_VOICE_1'))
+          voice_2 = pick_voice(os.environ.get('INPUT_VOICE_2_CUSTOM') or os.environ.get('INPUT_VOICE_2'))
+          voices = {}
+          if voice_1:
+              voices['1'] = voice_1
+          if voice_2:
+              voices['2'] = voice_2
+          if voices:
+              payload['voices'] = voices
+          if voice_2:
+              payload['detect_speakers'] = True
+          try:
+              sc = int(str(os.environ.get('INPUT_SPEAKER_COUNT') or '0').strip() or '0')
+          except Exception:
+              sc = 0
+          if sc > 0:
+              payload['speaker_count'] = sc
+              if sc > 1:
+                  payload['detect_speakers'] = True
+          json.dump(payload, open('payload.json', 'w'), indent=2, ensure_ascii=False)
+          print('built payload from form inputs')
+          PY
+          fi
+          python - <<'PY'
+          import json
+          d = json.load(open('payload.json'))
+          print('video:', d.get('video_url'))
+          print('target:', d.get('target_language'), '| mode:', d.get('mode', 'dub'),
+                '| provider:', d.get('voice_provider', 'auto'))
+          if d.get('voices'):
+              print('voices:', d.get('voices'),
+                    '| speaker detection:', bool(d.get('detect_speakers')),
+                    '| speaker count:', d.get('speaker_count', 0))
+          if not d.get('video_url'):
+              raise SystemExit('payload.video_url is required')
+          PY
+
+      - name: Cache Kokoro model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-${{ runner.os }}-v1
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-translate.txt
+          # Kokoro is optional and only installed when the payload asks for it
+          # (voice_provider=kokoro or any hm_omega / am_michael style Kokoro voice).
+          want_kokoro=$(python - <<'PY'
+          import json, re
+          d = json.load(open('payload.json'))
+          names = [(v.get('voice', '') if isinstance(v, dict) else str(v)) for v in (d.get('voices') or {}).values()]
+          kokoro_name = any(re.match(r'^(af|am|bf|bm|ef|em|ff|hf|hm|if|im|jf|jm|pf|pm|zf|zm)_', n or '') for n in names)
+          print('yes' if (d.get('voice_provider') or '').lower() == 'kokoro' or kokoro_name else 'no')
+          PY
+          )
+          if [ "$want_kokoro" = "yes" ]; then
+            pip install -r requirements-kokoro.txt
+          fi
+
+      - name: Install ffmpeg and subtitle fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg \
+            fonts-dejavu-core fonts-noto-core fonts-noto-ui-core \
+            fonts-noto-extra fonts-noto-cjk
+          fc-cache -f >/dev/null
+
+      - name: Verify ffmpeg
+        run: ffmpeg -hide_banner -filters | grep -E ' subtitles | ass ' | head -2
+
+      - name: Translate + dub + burn subtitles
+        run: python translate.py --payload payload.json --outdir out
+
+      - name: Upload translated video to a GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: translate-${{ inputs.tag }}
+          name: ${{ inputs.title }}
+          body: |
+            Translated video produced on a GitHub Actions runner (cloud-only).
+            Payload tag: ${{ inputs.tag }}
+          files: |
+            out/translated.mp4
+            out/translated.srt
+            out/translated_transcript.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Notify Telegram
+        if: env.TG_TOKEN != '' && env.TG_CHAT != ''
+        env:
+          TITLE: ${{ inputs.title }}
+          RELEASE_URL: https://github.com/${{ github.repository }}/releases/tag/translate-${{ inputs.tag }}
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            -H 'Content-Type: application/json' \
+            -d "$(python -c 'import json,os; print(json.dumps({"chat_id":os.environ["TG_CHAT"],"text":"🌐 Translated: "+os.environ["TITLE"]+"\n"+os.environ["RELEASE_URL"],"disable_web_page_preview":True}))')"
