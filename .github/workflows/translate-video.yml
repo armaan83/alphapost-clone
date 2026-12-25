@@ -104,8 +104,8 @@ on:
           - 'gu-IN-NiranjanNeural - Gujarati male'
           - 'gu-IN-DhwaniNeural - Gujarati female'
           - 'mr-IN-AarohiNeural - Marathi female'
-          - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
-          - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'hm_omega - Kokoro Hindi male (auto-installed, works with edge voices)'
+          - 'hm_psi - Kokoro Hindi male (auto-installed, more distinct from Madhur)'
           - 'am_michael - Kokoro English male - set voice_provider=kokoro'
           - 'af_heart - Kokoro English female - set voice_provider=kokoro'
           - 'gemini:Charon - Gemini male documentary - limited free quota'
@@ -186,8 +186,8 @@ on:
           - 'gu-IN-NiranjanNeural - Gujarati male'
           - 'gu-IN-DhwaniNeural - Gujarati female'
           - 'mr-IN-AarohiNeural - Marathi female'
-          - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
-          - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
+          - 'hm_omega - Kokoro Hindi male (auto-installed, works with edge voices)'
+          - 'hm_psi - Kokoro Hindi male (auto-installed, more distinct from Madhur)'
           - 'am_michael - Kokoro English male - set voice_provider=kokoro'
           - 'af_heart - Kokoro English female - set voice_provider=kokoro'
           - 'gemini:Charon - Gemini male documentary - limited free quota'
@@ -218,6 +218,11 @@ on:
         description: 'How loud the original audio stays under the new voice (0.0 = mute original completely)'
         required: false
         default: '0'
+        type: string
+      voice_speed:
+        description: 'Base voice speed multiplier (1.0 normal, 1.2 slightly faster, max 2.0)'
+        required: false
+        default: '1.2'
         type: string
       burn_subtitles:
         description: 'Burn translated subtitles into the video (default off)'
@@ -283,6 +288,7 @@ jobs:
           INPUT_SPEAKER_COUNT: ${{ inputs.speaker_count }}
           INPUT_SOURCE_LANGUAGE: ${{ inputs.source_language }}
           INPUT_ORIGINAL_VOLUME: ${{ inputs.original_volume }}
+          INPUT_VOICE_SPEED: ${{ inputs.voice_speed }}
           INPUT_BURN_SUBTITLES: ${{ inputs.burn_subtitles }}
         run: |
           if [ -n "$INPUT_PAYLOAD_URL" ]; then
@@ -301,6 +307,7 @@ jobs:
               'mode': (os.environ.get('INPUT_MODE') or 'dub').strip().lower(),
               'voice_provider': (os.environ.get('INPUT_VOICE_PROVIDER') or 'auto').strip().lower(),
               'original_volume': float(os.environ.get('INPUT_ORIGINAL_VOLUME') or '0'),
+              'voice_speed': float(os.environ.get('INPUT_VOICE_SPEED') or '1.2'),
               'burn_subtitles': (os.environ.get('INPUT_BURN_SUBTITLES') or 'false').strip().lower() == 'true',
           }
           def pick_voice(raw):
@@ -375,7 +382,7 @@ jobs:
       - name: Install ffmpeg and subtitle fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg \
+          sudo apt-get install -y -qq ffmpeg espeak-ng \
             fonts-dejavu-core fonts-noto-core fonts-noto-ui-core \
             fonts-noto-extra fonts-noto-cjk
           fc-cache -f >/dev/null

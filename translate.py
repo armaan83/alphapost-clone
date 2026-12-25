@@ -648,12 +648,22 @@ def kokoro_tts_wav(text, lang_code, voice, out_wav):
     pipeline = _KOKORO[1]
     pieces = []
     for item in pipeline(text, voice=voice or 'af_heart', speed=1.0):
-        audio = item[2] if isinstance(item, (tuple, list)) else item
+        if hasattr(item, 'audio'):
+            audio = item.audio
+        elif isinstance(item, (tuple, list)):
+            audio = item[2]
+        elif hasattr(item, '__len__') and len(item) >= 3:
+            audio = item[2]
+        else:
+            audio = item
         if hasattr(audio, 'detach'):
             audio = audio.detach().cpu().numpy()
         elif hasattr(audio, 'numpy'):
             audio = audio.numpy()
-        pieces.append(np.asarray(audio, dtype=np.float32))
+        audio = np.asarray(audio, dtype=np.float32)
+        if audio.ndim > 1:
+            audio = audio.reshape(-1)
+        pieces.append(audio)
     if not pieces:
         raise RuntimeError('Kokoro produced no audio')
     sf.write(out_wav, np.concatenate(pieces), SAMPLE_RATE)
@@ -822,9 +832,11 @@ def synth_batch(text, batch_index, cfg, target_info, workdir, gemini_state, voic
     gemini_voice = vname if (vname and not edge_like) else (cfg.get('voice') or 'Charon')
     if vname and (hint == 'edge' or edge_like):
         edge_voice = vname
-    elif provider == 'edge' and vname:
+    elif provider == 'edge' and vname and hint != 'kokoro':
         edge_voice = vname
     else:
+        # Includes a Kokoro voice under voice_provider=edge: if Kokoro fails,
+        # fall back to the language's compatible edge voice (not "hm_psi").
         edge_voice = cfg.get('edge_voice') or target_info['edge']
     edge_candidates = []
     if edge_voice:
@@ -1044,7 +1056,7 @@ def atempo_chain(factor):
     return ','.join(parts)
 
 
-def build_voice_track(batches, duration, workdir):
+def build_voice_track(batches, duration, workdir, base_speed=1.2):
     """Place every TTS line at its EXACT original timestamp (strict sync).
 
     Returns (voice_wav, failed_regions, placed_info).
@@ -1053,13 +1065,16 @@ def build_voice_track(batches, duration, workdir):
       like "हाँ।" take ~0.3 s, not ~1.9 s.
     - Every line starts at its own original cue start time. A line is never
       delayed to wait for the previous one, so delay can never accumulate.
-    - If a translated line is longer than the time until the next original
-      cue starts, it is time-compressed (pitch-preserving atempo, chained for
-      speeds above 2x) just enough to end inside its own slot. The next line
-      still starts on its original timestamp.
+    - base_speed (default 1.2x) makes the voice-over sound brisker than the
+      slow natural TTS pacing while still finishing each line inside its slot.
+    - If a translated line is still longer than the time until the next
+      original cue starts, it is time-compressed further (pitch-preserving
+      atempo, chained for speeds above 2x) just enough to end inside its slot.
+      The next line still starts on its original timestamp.
     - The timeline therefore stays locked to the source video from start to
       finish.
     """
+    base_speed = max(0.8, min(2.0, float(base_speed or 1.0)))
     total = int(duration * SAMPLE_RATE)
     track = array.array('h', [0]) * total
     failed = []
@@ -1094,24 +1109,24 @@ def build_voice_track(batches, duration, workdir):
         # original start (minus 20 ms safety gap).
         window = max(0.08, min(float(duration), next_start) - desired - 0.02)
         raw_dur = c['dur']
-        factor = 1.0
+        # At least base_speed (brisker natural pacing); speed up further only
+        # when needed to finish before the next original cue starts.
+        factor = max(base_speed, raw_dur / window)
         data = c['data']
-        if raw_dur > window:
-            factor = raw_dur / max(0.05, window)
+        if factor > 1.02:
             chain = atempo_chain(factor)
-            if chain:
-                sped = os.path.join(tts_dir, f'batch_{i:03d}_fit.wav')
-                run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['path'],
-                     '-filter:a', chain, '-ar', str(SAMPLE_RATE), '-ac', '1',
-                     '-c:a', 'pcm_s16le', sped])
-                data = read_pcm16_mono(sped)
-            max_samples = int(window * SAMPLE_RATE)
-            if len(data) > max_samples:
-                data = data[:max(0, max_samples)]
-            if factor > 1.05:
-                fast_count += 1
-                log(f'line {i+1}: speed x{factor:.2f} to fit {window:.2f}s slot')
-            max_speed_used = max(max_speed_used, factor)
+            sped = os.path.join(tts_dir, f'batch_{i:03d}_fit.wav')
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['path'],
+                 '-filter:a', chain, '-ar', str(SAMPLE_RATE), '-ac', '1',
+                 '-c:a', 'pcm_s16le', sped])
+            data = read_pcm16_mono(sped)
+        max_samples = int(window * SAMPLE_RATE)
+        if len(data) > max_samples:
+            data = data[:max(0, max_samples)]
+        if factor > base_speed + 0.05:
+            fast_count += 1
+            log(f'line {i+1}: speed x{factor:.2f} to fit {window:.2f}s slot')
+        max_speed_used = max(max_speed_used, factor)
         factors.append(factor)
         start_idx = int(desired * SAMPLE_RATE)
         if start_idx >= total:
@@ -1130,7 +1145,7 @@ def build_voice_track(batches, duration, workdir):
     avg = (sum(factors) / len(factors)) if factors else 1.0
     log(f'wrote {voice_path} ({duration:.1f}s timeline, {len(batches)-len(failed)}/{len(batches)} lines voiced, '
         f'{len(failed)} kept original sound, fixed timestamps (0.0s drift), '
-        f'avg speed x{avg:.2f}, max speed x{max_speed_used:.2f}, '
+        f'base speed x{base_speed:.2f}, avg speed x{avg:.2f}, max speed x{max_speed_used:.2f}, '
         f'{fast_count} line(s) compressed to fit)')
     return voice_path, failed, placed
 
@@ -1242,6 +1257,7 @@ def main():
     source_language = payload.get('source_language') or 'auto'
     original_volume = float(payload.get('original_volume', 0.0))
     burn_subtitles = bool(payload.get('burn_subtitles', False))
+    voice_speed = max(0.8, min(2.0, float(payload.get('voice_speed', 1.2))))
     max_minutes = float(payload.get('max_minutes', 45))
     chunk_seconds = float(payload.get('chunk_seconds', 120))
     subtitle_font_size = int(payload.get('subtitle_font_size', 22))
@@ -1405,7 +1421,7 @@ def main():
                               'cue_index': bi})
         log(f'{len(tts_items)} TTS line(s) (one per subtitle cue, timestamp-locked)')
         voice_wav, failed_regions, placed = build_voice_track(
-            tts_items, duration, workdir)
+            tts_items, duration, workdir, base_speed=voice_speed)
         voiced = len([x for x in tts_items if x['wav']])
         log(f'voice track: {voiced}/{len(tts_items)} lines voiced, '
             f'{len(failed_regions)} kept original sound')
@@ -1413,6 +1429,7 @@ def main():
         # original sound at full volume (not ducked under the new voice).
         failed_regions = list(failed_regions) + list(untranslated_regions)
         transcript['sync_mode'] = 'cue_timestamps'
+        transcript['voice_speed'] = voice_speed
         transcript['tts_batches'] = [
             {'start': x['start'], 'end': x['end'], 'speaker': x.get('speaker'),
              'provider': x.get('provider'), 'voiced': bool(x.get('wav')),

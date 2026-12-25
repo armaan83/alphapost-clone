@@ -12,6 +12,7 @@
   "detect_speakers": true,
   "speaker_count": 2,
   "original_volume": 0,
+  "voice_speed": 1.2,
   "burn_subtitles": false,
   "max_minutes": 45,
   "chunk_seconds": 120,
