@@ -1099,11 +1099,12 @@ def build_voice_track(batches, duration, workdir):
         if raw_dur > window:
             factor = raw_dur / max(0.05, window)
             chain = atempo_chain(factor)
-            sped = os.path.join(tts_dir, f'batch_{i:03d}_fit.wav')
-            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['path'],
-                 '-filter:a', chain, '-ar', str(SAMPLE_RATE), '-ac', '1',
-                 '-c:a', 'pcm_s16le', sped])
-            data = read_pcm16_mono(sped)
+            if chain:
+                sped = os.path.join(tts_dir, f'batch_{i:03d}_fit.wav')
+                run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['path'],
+                     '-filter:a', chain, '-ar', str(SAMPLE_RATE), '-ac', '1',
+                     '-c:a', 'pcm_s16le', sped])
+                data = read_pcm16_mono(sped)
             max_samples = int(window * SAMPLE_RATE)
             if len(data) > max_samples:
                 data = data[:max(0, max_samples)]
