@@ -380,12 +380,16 @@ jobs:
           fi
 
       - name: Install ffmpeg and subtitle fonts
+        timeout-minutes: 8
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng \
-            fonts-dejavu-core fonts-noto-core fonts-noto-ui-core \
-            fonts-noto-extra fonts-noto-cjk
-          fc-cache -f >/dev/null
+          # Never let a slow apt mirror stall the whole job. Kokoro uses its
+          # pip-bundled espeak-ng library, so no apt espeak-ng is needed.
+          APT="sudo apt-get -y -qq -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=1 -o DPkg::Lock::Timeout=60"
+          timeout 100 $APT update -qq || echo "WARNING: apt update timed out/failed"
+          timeout 240 $APT install ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-ui-core fonts-noto-extra || echo "WARNING: apt install ffmpeg/fonts failed"
+          if command -v fc-cache >/dev/null 2>&1; then fc-cache -f >/dev/null || true; fi
+          command -v ffmpeg
+          ffmpeg -version | head -1
 
       - name: Verify ffmpeg
         run: ffmpeg -hide_banner -filters | grep -E ' subtitles | ass ' | head -2
