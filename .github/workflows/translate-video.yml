@@ -13,7 +13,7 @@ on:
         default: 'ur'
         type: string
       mode:
-        description: 'dub = new AI voice + subtitles, subtitles = keep original voice, translated subtitles only'
+        description: 'dub = new AI voice, subtitles = original voice + translated subtitles only'
         required: false
         type: choice
         default: dub
@@ -45,11 +45,13 @@ on:
           - 'en-GB-HollieNeural - English UK female'
           - 'en-IN-PrabhatNeural - English India male'
           - 'en-IN-NeerjaNeural - English India female'
-          - 'ur-PK-AsadNeural - Urdu PK male'
-          - 'ur-IN-SalmanNeural - Urdu IN male'
-          - 'ur-PK-UzmaNeural - Urdu PK female'
-          - 'ur-IN-GulNeural - Urdu IN female'
+          - 'ur-PK-AsadNeural - Urdu PK male (Urdu script only)'
+          - 'ur-IN-SalmanNeural - Urdu IN male (Urdu script only)'
+          - 'ur-PK-UzmaNeural - Urdu PK female (Urdu script only)'
+          - 'ur-IN-GulNeural - Urdu IN female (Urdu script only)'
           - 'hi-IN-MadhurNeural - Hindi male'
+          - 'mr-IN-ManoharNeural - Hindi 2nd male (Marathi accent, Devanagari)'
+          - 'ne-NP-SagarNeural - Hindi 2nd male (Nepali accent, Devanagari)'
           - 'hi-IN-SwaraNeural - Hindi female'
           - 'bn-BD-PradeepNeural - Bangla BD male'
           - 'bn-BD-NabanitaNeural - Bangla BD female'
@@ -101,7 +103,6 @@ on:
           - 'ml-IN-SobhanaNeural - Malayalam female'
           - 'gu-IN-NiranjanNeural - Gujarati male'
           - 'gu-IN-DhwaniNeural - Gujarati female'
-          - 'mr-IN-ManoharNeural - Marathi male'
           - 'mr-IN-AarohiNeural - Marathi female'
           - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
           - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
@@ -126,11 +127,13 @@ on:
           - 'en-GB-HollieNeural - English UK female'
           - 'en-IN-PrabhatNeural - English India male'
           - 'en-IN-NeerjaNeural - English India female'
-          - 'ur-PK-AsadNeural - Urdu PK male'
-          - 'ur-IN-SalmanNeural - Urdu IN male'
-          - 'ur-PK-UzmaNeural - Urdu PK female'
-          - 'ur-IN-GulNeural - Urdu IN female'
+          - 'ur-PK-AsadNeural - Urdu PK male (Urdu script only)'
+          - 'ur-IN-SalmanNeural - Urdu IN male (Urdu script only)'
+          - 'ur-PK-UzmaNeural - Urdu PK female (Urdu script only)'
+          - 'ur-IN-GulNeural - Urdu IN female (Urdu script only)'
           - 'hi-IN-MadhurNeural - Hindi male'
+          - 'mr-IN-ManoharNeural - Hindi 2nd male (Marathi accent, Devanagari)'
+          - 'ne-NP-SagarNeural - Hindi 2nd male (Nepali accent, Devanagari)'
           - 'hi-IN-SwaraNeural - Hindi female'
           - 'bn-BD-PradeepNeural - Bangla BD male'
           - 'bn-BD-NabanitaNeural - Bangla BD female'
@@ -182,7 +185,6 @@ on:
           - 'ml-IN-SobhanaNeural - Malayalam female'
           - 'gu-IN-NiranjanNeural - Gujarati male'
           - 'gu-IN-DhwaniNeural - Gujarati female'
-          - 'mr-IN-ManoharNeural - Marathi male'
           - 'mr-IN-AarohiNeural - Marathi female'
           - 'hm_omega - Kokoro Hindi male - set voice_provider=kokoro'
           - 'hm_psi - Kokoro Hindi male - set voice_provider=kokoro'
@@ -218,10 +220,10 @@ on:
         default: '0'
         type: string
       burn_subtitles:
-        description: 'Burn translated subtitles into the video'
+        description: 'Burn translated subtitles into the video (default off)'
         required: false
         type: boolean
-        default: true
+        default: false
       payload_url:
         description: 'OPTIONAL: public URL of a full JSON payload (overrides the fields above)'
         required: false
@@ -299,7 +301,7 @@ jobs:
               'mode': (os.environ.get('INPUT_MODE') or 'dub').strip().lower(),
               'voice_provider': (os.environ.get('INPUT_VOICE_PROVIDER') or 'auto').strip().lower(),
               'original_volume': float(os.environ.get('INPUT_ORIGINAL_VOLUME') or '0'),
-              'burn_subtitles': (os.environ.get('INPUT_BURN_SUBTITLES') or 'true').strip().lower() == 'true',
+              'burn_subtitles': (os.environ.get('INPUT_BURN_SUBTITLES') or 'false').strip().lower() == 'true',
           }
           def pick_voice(raw):
               value = (raw or '').strip()

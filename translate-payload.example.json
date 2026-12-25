@@ -12,7 +12,7 @@
   "detect_speakers": true,
   "speaker_count": 2,
   "original_volume": 0,
-  "burn_subtitles": true,
+  "burn_subtitles": false,
   "max_minutes": 45,
   "chunk_seconds": 120,
   "tts_batch_chars": 450

@@ -44,6 +44,15 @@ SAMPLE_RATE = 24000
 GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta'
 INTERACTIONS_URL = f'{GEMINI_BASE}/interactions'
 DEFAULT_STYLE = 'clear, natural, expressive narration'
+# Edge-TTS pads every clip with ~1-1.6 s of leading/trailing silence, which
+# wrecks timing when clips are placed on the video timeline. Trim it.
+TRIM_AUDIO_FILTER = (
+    'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,'
+    'areverse,'
+    'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,'
+    'areverse,'
+    'apad=pad_dur=0.04'
+)
 
 # ----------------------------------------------------------------------------
 # Language metadata: name, script/RTL, subtitle font, free edge-tts voice
@@ -98,6 +107,38 @@ LANGS = {
     'tl': dict(name='Filipino', rtl=False, font='DejaVu Sans', edge='fil-PH-BlessicaNeural'),
 }
 _RTL_NAMES = {'urdu', 'arabic', 'persian', 'farsi', 'pashto', 'sindhi', 'hebrew', 'dari', 'kurdish'}
+
+# edge-tts voices that can actually read text in the target language's script.
+# Listed in preference order (first = best/default male-ish choice, second =
+# alternative voice for a second speaker). Used to auto-correct a dropdown
+# voice that belongs to another language/script (e.g. an Urdu voice reading
+# Hindi/Devanagari text, which edge-tts silently rejects with NoAudioReceived).
+COMPATIBLE_EDGE_VOICES = {
+    'hi': ['hi-IN-MadhurNeural', 'mr-IN-ManoharNeural', 'ne-NP-SagarNeural',
+           'hi-IN-SwaraNeural', 'mr-IN-AarohiNeural', 'ne-NP-HemkalaNeural'],
+    'ur': ['ur-PK-AsadNeural', 'ur-IN-SalmanNeural', 'ur-PK-UzmaNeural', 'ur-IN-GulNeural'],
+    'mr': ['mr-IN-ManoharNeural', 'mr-IN-AarohiNeural', 'hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'],
+    'ne': ['ne-NP-SagarNeural', 'ne-NP-HemkalaNeural', 'hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'],
+    'bn': ['bn-BD-PradeepNeural', 'bn-BD-NabanitaNeural', 'bn-IN-BashkarNeural', 'bn-IN-TanishaaNeural'],
+    'ar': ['ar-SA-HamedNeural', 'ar-SA-ZariyahNeural', 'ar-EG-ShakirNeural', 'ar-EG-SalmaNeural'],
+    'zh': ['zh-CN-YunxiNeural', 'zh-CN-YunjianNeural', 'zh-CN-XiaoxiaoNeural', 'zh-CN-XiaoyiNeural'],
+    'en': ['en-US-AndrewNeural', 'en-US-EmmaNeural', 'en-US-BrianNeural', 'en-US-AvaNeural'],
+    'es': ['es-ES-AlvaroNeural', 'es-ES-XimenaNeural', 'es-MX-JorgeNeural', 'es-MX-DaliaNeural'],
+    'fr': ['fr-FR-YvesNeural', 'fr-FR-YvetteNeural'],
+    'de': ['de-DE-ChristophNeural', 'de-DE-TanjaNeural'],
+    'it': ['it-IT-DiegoNeural', 'it-IT-IsabellaNeural'],
+    'pt': ['pt-BR-AntonioNeural', 'pt-BR-FranciscaNeural'],
+    'ru': ['ru-RU-DmitryNeural', 'ru-RU-SvetlanaNeural'],
+    'tr': ['tr-TR-AhmetNeural', 'tr-TR-EmelNeural'],
+    'id': ['id-ID-ArdiNeural', 'id-ID-GadisNeural'],
+    'ms': ['ms-MY-OsmanNeural', 'ms-MY-YasminNeural'],
+    'vi': ['vi-VN-NamMinhNeural', 'vi-VN-HoaiMyNeural'],
+    'fa': ['fa-IR-FaridNeural', 'fa-IR-DilaraNeural'],
+    'ta': ['ta-IN-ValluvarNeural', 'ta-IN-PallaviNeural'],
+    'te': ['te-IN-MohanNeural', 'te-IN-ShrutiNeural'],
+    'ml': ['ml-IN-MidhunNeural', 'ml-IN-SobhanaNeural'],
+    'gu': ['gu-IN-NiranjanNeural', 'gu-IN-DhwaniNeural'],
+}
 
 
 def lang_info(target):
@@ -307,8 +348,13 @@ def build_translate_prompt(target_info, source_language, detect_speakers=False, 
         'Rules: start/end are seconds relative to the START of the audio clip (0.0 at clip start). '
         'Split the speech into natural subtitle-sized cues: one sentence or clause per cue, '
         'usually 2-7 seconds and at most about 12 words per cue; never merge unrelated sentences. '
+        'TIMING: each translated line is spoken by a TTS voice inside the same start-end window, '
+        'so keep it CONCISE. Aim for at most ~8-10 characters per second of cue duration '
+        '(Indic/Arabic scripts) or ~3-4 words per second (Latin scripts). If a literal translation '
+        'is longer, shorten the wording naturally instead of adding extra words, but never drop '
+        'names, numbers or the key meaning. '
         + speaker_rules +
-        'Do not skip or summarize speech; keep names, numbers and meaning. '
+        'Do not skip speech or leave out lines; keep names, numbers and meaning. '
         'If there is no speech, return an empty segments array.'
     )
     user = (f'Transcribe this audio clip and translate the spoken words to {target_info["name"]}. '
@@ -532,7 +578,16 @@ def gemini_tts_wav(text, voice, style, model, key):
 
 
 def edge_tts_mp3(text, voice, out_mp3):
-    """Free unlimited Microsoft Edge read-aloud voice (no key). Retries transient failures."""
+    """Free unlimited Microsoft Edge read-aloud voice (no key). Retries transient failures.
+
+    Returns (ok, error_text). Fails fast when the voice cannot speak the text's
+    language/script (NoAudioReceived) instead of wasting retries.
+    """
+    def cannot_speak(err):
+        name = type(err).__name__
+        msg = str(err).lower()
+        return 'noaudioreceived' in name.lower() or 'may not be able to speak' in msg
+
     try:
         import edge_tts  # type: ignore
         async def go():
@@ -542,13 +597,17 @@ def edge_tts_mp3(text, voice, out_mp3):
             try:
                 asyncio.run(go())
                 if os.path.isfile(out_mp3) and os.path.getsize(out_mp3) > 500:
-                    return True
+                    return True, ''
+                last_err = RuntimeError('edge-tts produced no audio file')
             except Exception as e:
                 last_err = e
+                if cannot_speak(e):
+                    return False, f'{type(e).__name__}: voice cannot speak this text/language'
                 log(f'edge-tts attempt {attempt+1} failed: {str(e)[:120]}')
                 time.sleep(1.5 * (attempt + 1))
         log(f'edge-tts python API failed: {str(last_err)[:140]} - trying CLI')
     except Exception as e:
+        last_err = e
         log(f'edge-tts import failed: {str(e)[:140]} - trying CLI')
     exe = shutil.which('edge-tts')
     if exe:
@@ -558,11 +617,14 @@ def edge_tts_mp3(text, voice, out_mp3):
                                 '--write-media', out_mp3],
                                check=True, capture_output=True, timeout=180)
                 if os.path.isfile(out_mp3) and os.path.getsize(out_mp3) > 500:
-                    return True
+                    return True, ''
             except Exception as e:
+                last_err = e
+                if 'no audio was received' in str(e).lower():
+                    return False, 'NoAudioReceived: voice cannot speak this text/language'
                 log(f'edge-tts CLI attempt {attempt+1} failed: {str(e)[:140]}')
                 time.sleep(1.5 * (attempt + 1))
-    return False
+    return False, str(last_err)[:160] if last_err else 'edge-tts failed'
 
 
 _KOKORO = None
@@ -628,6 +690,38 @@ def normalise_voices(raw):
         if voice or provider:
             out[key] = {'provider': provider, 'voice': voice}
     return out
+
+
+def resolve_voice_compat(voices_map, target_info):
+    """Swap edge voices that cannot speak the target language's script.
+
+    Example: an Urdu voice (ur-IN-SalmanNeural) on a Hindi target cannot read
+    Devanagari text - edge-tts returns NoAudioReceived for almost every batch.
+    We detect it up front and switch to the best compatible voice for the
+    target language, warning clearly in the log.
+    """
+    code = str(target_info.get('code') or '').lower()
+    compat = COMPATIBLE_EDGE_VOICES.get(code) or [target_info.get('edge') or '']
+    compat = [v for v in compat if v]
+    resolved = {}
+    used = set()
+    for k in sorted(voices_map.keys()):
+        spec = dict(voices_map[k])
+        v = str(spec.get('voice') or '').strip()
+        hint = str(spec.get('provider') or '').strip().lower() or None
+        is_edge = (hint == 'edge') or (not hint and v.endswith('Neural') and '-' in v)
+        if is_edge and v and compat:
+            vlang = v.split('-')[0].lower()
+            if vlang != code and v not in compat:
+                replacement = next((c for c in compat if c not in used and c != v), compat[0])
+                log(f'WARNING: voice {v} (speaker {k}) cannot speak '
+                    f'{target_info.get("name")} text - switching to {replacement}')
+                spec = {'provider': 'edge', 'voice': replacement}
+                v = replacement
+        resolved[k] = spec
+        if v:
+            used.add(v)
+    return resolved
 
 
 def speaker_voice(voices, speaker):
@@ -696,6 +790,8 @@ def synth_batch(text, batch_index, cfg, target_info, workdir, gemini_state, voic
         str(voice_spec.get('provider') or ''), vname,
         str(cfg.get('voice_provider') or ''), str(cfg.get('voice') or ''),
         str(cfg.get('edge_voice') or ''), str(cfg.get('kokoro_voice') or ''),
+        'trim2',
+        'sync3',
     ])
     text_hash = hashlib.sha256((voice_sig + '\n' + text).encode('utf-8')).hexdigest()[:16]
     if os.path.isfile(final_wav) and os.path.getsize(final_wav) > 1000 and os.path.isfile(meta_path):
@@ -708,8 +804,20 @@ def synth_batch(text, batch_index, cfg, target_info, workdir, gemini_state, voic
             pass
 
     def normalise(raw_path):
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw_path, '-ar', str(SAMPLE_RATE),
-             '-ac', '1', '-c:a', 'pcm_s16le', final_wav])
+        # Trim leading/trailing silence (edge-tts pads every clip by 1-1.6 s).
+        trimmed = final_wav + '.trim.wav'
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw_path, '-af', TRIM_AUDIO_FILTER,
+             '-ar', str(SAMPLE_RATE), '-ac', '1', '-c:a', 'pcm_s16le', trimmed])
+        if os.path.isfile(trimmed) and os.path.getsize(trimmed) > 1200:
+            os.replace(trimmed, final_wav)
+        else:
+            if os.path.isfile(trimmed):
+                try:
+                    os.remove(trimmed)
+                except OSError:
+                    pass
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw_path, '-ar', str(SAMPLE_RATE),
+                 '-ac', '1', '-c:a', 'pcm_s16le', final_wav])
 
     gemini_voice = vname if (vname and not edge_like) else (cfg.get('voice') or 'Charon')
     if vname and (hint == 'edge' or edge_like):
@@ -718,6 +826,14 @@ def synth_batch(text, batch_index, cfg, target_info, workdir, gemini_state, voic
         edge_voice = vname
     else:
         edge_voice = cfg.get('edge_voice') or target_info['edge']
+    edge_candidates = []
+    if edge_voice:
+        edge_candidates.append(edge_voice)
+    for alt in COMPATIBLE_EDGE_VOICES.get(str(target_info.get('code') or '').lower(), []):
+        if alt and alt not in edge_candidates:
+            edge_candidates.append(alt)
+    # Configured voice first, then at most two script-compatible fallbacks.
+    edge_candidates = edge_candidates[:1] + edge_candidates[1:3]
     if vname and (hint == 'kokoro' or (provider == 'kokoro' and not edge_like)):
         kokoro_voice = vname
     else:
@@ -750,14 +866,28 @@ def synth_batch(text, batch_index, cfg, target_info, workdir, gemini_state, voic
             if used:
                 break
         elif p == 'edge':
-            tmp_mp3 = os.path.join(tts_dir, f'batch_{batch_index:03d}_edge.mp3')
             try:
-                if edge_tts_mp3(text, edge_voice, tmp_mp3):
-                    normalise(tmp_mp3)
-                    os.remove(tmp_mp3)
-                    used = f'edge:{edge_voice}'
+                for cand in edge_candidates:
+                    tmp_mp3 = os.path.join(tts_dir, f'batch_{batch_index:03d}_edge.mp3')
+                    if os.path.isfile(tmp_mp3):
+                        try:
+                            os.remove(tmp_mp3)
+                        except OSError:
+                            pass
+                    ok, err = edge_tts_mp3(text, cand, tmp_mp3)
+                    if ok:
+                        normalise(tmp_mp3)
+                        try:
+                            os.remove(tmp_mp3)
+                        except OSError:
+                            pass
+                        used = f'edge:{cand}'
+                        break
+                    log(f'edge-tts voice {cand} failed for batch {batch_index+1}: {err[:140]}')
+                    if 'cannot speak' not in err:
+                        break  # transient failure - another voice will not help
+                if used:
                     break
-                log(f'edge-tts failed for batch {batch_index+1}')
             except Exception as e:
                 log(f'edge-tts error: {str(e)[:140]}')
         elif p == 'kokoro':
@@ -900,49 +1030,108 @@ def write_pcm16_mono(path, data):
         w.writeframes(data.tobytes())
 
 
+def atempo_chain(factor):
+    """ffmpeg atempo filter chain that supports factors above 2.0x."""
+    factor = float(factor)
+    if factor <= 1.02:
+        return ''
+    parts = []
+    left = factor
+    while left > 2.0:
+        parts.append('atempo=2.0')
+        left /= 2.0
+    parts.append(f'atempo={left:.4f}')
+    return ','.join(parts)
+
+
 def build_voice_track(batches, duration, workdir):
-    """Place TTS batches onto a 24 kHz timeline. Returns (voice_wav, failed_regions)."""
+    """Place every TTS line at its EXACT original timestamp (strict sync).
+
+    Returns (voice_wav, failed_regions, placed_info).
+
+    - Each TTS clip is silence-trimmed (see TRIM_AUDIO_FILTER) so short lines
+      like "हाँ।" take ~0.3 s, not ~1.9 s.
+    - Every line starts at its own original cue start time. A line is never
+      delayed to wait for the previous one, so delay can never accumulate.
+    - If a translated line is longer than the time until the next original
+      cue starts, it is time-compressed (pitch-preserving atempo, chained for
+      speeds above 2x) just enough to end inside its own slot. The next line
+      still starts on its original timestamp.
+    - The timeline therefore stays locked to the source video from start to
+      finish.
+    """
     total = int(duration * SAMPLE_RATE)
     track = array.array('h', [0]) * total
-    cursor = 0.0
     failed = []
+    placed = [{'start': None, 'end': None, 'speed': None} for _ in batches]
     tts_dir = os.path.join(workdir, 'tts')
+
+    clips = []
     for i, b in enumerate(batches):
         path = b.get('wav')
         if not path or not os.path.isfile(path):
-            failed.append((b['start'], b['end']))
-            log(f'batch {i+1}: no TTS audio - original sound kept at {b["start"]:.1f}-{b["end"]:.1f}s')
+            failed.append((float(b['start']), float(b['end'])))
+            log(f'line {i+1}: no TTS audio - original sound kept at {b["start"]:.1f}-{b["end"]:.1f}s')
+            clips.append(None)
             continue
         data = read_pcm16_mono(path)
-        dur = len(data) / float(SAMPLE_RATE)
+        clips.append({'path': path, 'data': data,
+                      'dur': len(data) / float(SAMPLE_RATE), 'index': i, 'batch': b})
+
+    order = sorted(range(len(batches)), key=lambda k: float(batches[k]['start']))
+    factors = []
+    max_speed_used = 0.0
+    fast_count = 0
+    for pos, i in enumerate(order):
+        b = batches[i]
+        c = clips[i]
+        if not c:
+            continue
         desired = float(b['start'])
-        next_start = float(batches[i + 1]['start']) if i + 1 < len(batches) else duration
-        avail = next_start - desired
-        if avail > 0.6 and dur > avail + 0.08:
-            factor = min(1.8, dur / avail)
+        next_idx = order[pos + 1] if pos + 1 < len(order) else None
+        next_start = float(batches[next_idx]['start']) if next_idx is not None else float(duration)
+        # Hard slot: from this line's original start until the next line's
+        # original start (minus 20 ms safety gap).
+        window = max(0.08, min(float(duration), next_start) - desired - 0.02)
+        raw_dur = c['dur']
+        factor = 1.0
+        data = c['data']
+        if raw_dur > window:
+            factor = raw_dur / max(0.05, window)
+            chain = atempo_chain(factor)
             sped = os.path.join(tts_dir, f'batch_{i:03d}_fit.wav')
-            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path,
-                 '-filter:a', f'atempo={factor:.4f}', '-ar', str(SAMPLE_RATE), '-ac', '1',
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', c['path'],
+                 '-filter:a', chain, '-ar', str(SAMPLE_RATE), '-ac', '1',
                  '-c:a', 'pcm_s16le', sped])
             data = read_pcm16_mono(sped)
-            dur = len(data) / float(SAMPLE_RATE)
-            log(f'batch {i+1}: speed x{factor:.2f} to fit {avail:.1f}s slot -> {dur:.1f}s')
-        start = max(desired, cursor)
-        start_idx = int(start * SAMPLE_RATE)
+            max_samples = int(window * SAMPLE_RATE)
+            if len(data) > max_samples:
+                data = data[:max(0, max_samples)]
+            if factor > 1.05:
+                fast_count += 1
+                log(f'line {i+1}: speed x{factor:.2f} to fit {window:.2f}s slot')
+            max_speed_used = max(max_speed_used, factor)
+        factors.append(factor)
+        start_idx = int(desired * SAMPLE_RATE)
         if start_idx >= total:
-            failed.append((b['start'], b['end']))
-            log(f'batch {i+1}: starts after video end - skipped')
+            failed.append((float(b['start']), float(b['end'])))
+            log(f'line {i+1}: starts after video end - skipped')
             continue
-        if start > desired + 0.05:
-            log(f'batch {i+1}: delayed {start - desired:.1f}s to avoid overlap')
         data = data[:max(0, total - start_idx)]
         if data:
             track[start_idx:start_idx + len(data)] = data
-        cursor = start + len(data) / float(SAMPLE_RATE)
+        end = desired + len(data) / float(SAMPLE_RATE)
+        placed[i] = {'start': round(desired, 2), 'end': round(end, 2),
+                     'speed': round(factor, 3)}
+
     voice_path = os.path.join(workdir, 'voice_track.wav')
     write_pcm16_mono(voice_path, track)
-    log(f'wrote {voice_path} ({duration:.1f}s timeline, {len(batches)-len(failed)}/{len(batches)} batches voiced)')
-    return voice_path, failed
+    avg = (sum(factors) / len(factors)) if factors else 1.0
+    log(f'wrote {voice_path} ({duration:.1f}s timeline, {len(batches)-len(failed)}/{len(batches)} lines voiced, '
+        f'{len(failed)} kept original sound, fixed timestamps (0.0s drift), '
+        f'avg speed x{avg:.2f}, max speed x{max_speed_used:.2f}, '
+        f'{fast_count} line(s) compressed to fit)')
+    return voice_path, failed, placed
 
 
 def write_silence(duration, path):
@@ -1051,11 +1240,9 @@ def main():
         raise SystemExit('mode must be "dub" or "subtitles"')
     source_language = payload.get('source_language') or 'auto'
     original_volume = float(payload.get('original_volume', 0.0))
-    burn_subtitles = bool(payload.get('burn_subtitles', True))
+    burn_subtitles = bool(payload.get('burn_subtitles', False))
     max_minutes = float(payload.get('max_minutes', 45))
     chunk_seconds = float(payload.get('chunk_seconds', 120))
-    tts_batch_chars = int(payload.get('tts_batch_chars', 450))
-    tts_gap = float(payload.get('tts_gap_seconds', 3))
     subtitle_font_size = int(payload.get('subtitle_font_size', 22))
     subtitle_max_chars = int(payload.get('subtitle_max_chars', 42))
 
@@ -1069,6 +1256,7 @@ def main():
                 legacy[key] = payload[field]
         if legacy:
             voices_map = normalise_voices(legacy)
+    voices_map = resolve_voice_compat(voices_map, target_info)
     detect_speakers = bool(payload.get('detect_speakers')) or len(voices_map) > 1 or '2' in voices_map
     try:
         speaker_count = int(payload.get('speaker_count') or 0)
@@ -1195,25 +1383,6 @@ def main():
     failed_regions = []
     tts_items = []
     if mode == 'dub' and (payload.get('voice_provider') or 'auto').lower() != 'none':
-        batches = []  # list of (speaker, [segments])
-        cur, cur_chars, cur_spk = [], 0, None
-        for seg in segments:
-            txt = seg['translation'].strip()
-            if not txt:
-                continue
-            spk = str(seg.get('speaker') or '1')
-            if cur and (cur_spk != spk or cur_chars + 1 + len(txt) > tts_batch_chars or
-                        seg['start'] - cur[-1]['end'] > tts_gap):
-                batches.append((cur_spk, cur))
-                cur, cur_chars = [], 0
-            if not cur:
-                cur_spk = spk
-            cur.append(seg)
-            cur_chars += len(txt) + (1 if cur_chars else 0)
-        if cur:
-            batches.append((cur_spk, cur))
-        log(f'{len(batches)} TTS batch(es)')
-
         gemini_state = {
             'keys': gemini_tts_keys(),
             'models': [m.strip() for m in (payload.get('tts_models') or os.environ.get(
@@ -1222,24 +1391,33 @@ def main():
             'exhausted': False,
         }
         tts_items = []
-        for bi, (spk, group) in enumerate(batches):
-            text = ' '.join(s['translation'].strip() for s in group).strip()
+        for bi, seg in enumerate(segments):
+            text = (seg.get('translation') or '').strip()
+            if not text:
+                continue
+            spk = str(seg.get('speaker') or '1')
             v_spec = speaker_voice(voices_map, spk)
             wav_path, provider = synth_batch(text, bi, payload, target_info, workdir,
                                              gemini_state, voice_spec=v_spec)
-            tts_items.append({'start': group[0]['start'], 'end': group[-1]['end'],
-                              'wav': wav_path, 'provider': provider, 'speaker': spk})
-        voice_wav, failed_regions = build_voice_track(tts_items, duration, workdir)
+            tts_items.append({'start': float(seg['start']), 'end': float(seg['end']),
+                              'wav': wav_path, 'provider': provider, 'speaker': spk,
+                              'cue_index': bi})
+        log(f'{len(tts_items)} TTS line(s) (one per subtitle cue, timestamp-locked)')
+        voice_wav, failed_regions, placed = build_voice_track(
+            tts_items, duration, workdir)
         voiced = len([x for x in tts_items if x['wav']])
-        log(f'voice track: {voiced}/{len(tts_items)} batches voiced, '
+        log(f'voice track: {voiced}/{len(tts_items)} lines voiced, '
             f'{len(failed_regions)} kept original sound')
         # Parts of the video whose audio could not be translated keep the
         # original sound at full volume (not ducked under the new voice).
         failed_regions = list(failed_regions) + list(untranslated_regions)
+        transcript['sync_mode'] = 'cue_timestamps'
         transcript['tts_batches'] = [
             {'start': x['start'], 'end': x['end'], 'speaker': x.get('speaker'),
-             'provider': x.get('provider'), 'voiced': bool(x.get('wav'))}
-            for x in tts_items
+             'provider': x.get('provider'), 'voiced': bool(x.get('wav')),
+             'placed_start': placed[i].get('start'), 'placed_end': placed[i].get('end'),
+             'speed': placed[i].get('speed')}
+            for i, x in enumerate(tts_items)
         ]
         with open(os.path.join(outdir, 'translated_transcript.json'), 'w', encoding='utf-8') as f:
             json.dump(transcript, f, ensure_ascii=False, indent=1)
