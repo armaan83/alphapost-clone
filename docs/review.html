@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dub Review — Speakers &amp; Lines</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --line:#2d3642;
+    --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --good:#3fb950;
+    --bad:#f85149; --warn:#d29922;
+    --spk1:#58a6ff; --spk1-bg:rgba(56,139,253,.16);
+    --spk2:#f0a04b; --spk2-bg:rgba(240,160,75,.16);
+    --spk3:#bc8cff; --spk3-bg:rgba(188,140,255,.16);
+    --spk4:#3fb950; --spk4-bg:rgba(63,185,80,.16);
+    --spk5:#ff7b72; --spk5-bg:rgba(255,123,114,.16);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.45;font-size:14px}
+  a{color:var(--accent)}
+  header{padding:18px 22px 12px;border-bottom:1px solid var(--line);background:#010409}
+  header h1{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px}
+  header .sub{color:var(--muted);font-size:13px}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 18px 80px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row > *{flex:none}
+  .grow{flex:1 1 220px;min-width:0}
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  input[type=text],input[type=password],input[type=number],select,textarea{
+    background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit;outline:none;width:100%}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 12px;
+         font:inherit;cursor:pointer;font-weight:600}
+  button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:#238636;border-color:#2ea043;color:#fff}
+  button.primary:hover{background:#2ea043}
+  button.danger{color:#ff8b82}
+  button.small{padding:4px 8px;font-size:12px;font-weight:600}
+  .status{font-size:13px;color:var(--muted);min-height:18px}
+  .status.err{color:var(--bad)} .status.ok{color:var(--good)} .status.warn{color:var(--warn)}
+  .hidden{display:none!important}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
+  .chip b{color:var(--text);font-weight:600}
+  .summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .sum-pill{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel2);font-size:13px}
+  .sum-pill .n{font-weight:700;font-size:15px}
+  .legend{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .filter-btn.active{background:#1f6feb;border-color:#388bfd;color:#fff}
+  .cue{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;background:var(--panel);
+       padding:10px 12px;margin-bottom:9px;transition:background .15s}
+  .cue.spk-1{border-left-color:var(--spk1);background:linear-gradient(90deg,var(--spk1-bg),transparent 55%)}
+  .cue.spk-2{border-left-color:var(--spk2);background:linear-gradient(90deg,var(--spk2-bg),transparent 55%)}
+  .cue.spk-3{border-left-color:var(--spk3);background:linear-gradient(90deg,var(--spk3-bg),transparent 55%)}
+  .cue.spk-4{border-left-color:var(--spk4);background:linear-gradient(90deg,var(--spk4-bg),transparent 55%)}
+  .cue.spk-0{border-left-color:var(--spk5);background:linear-gradient(90deg,var(--spk5-bg),transparent 55%)}
+  .cue.edited{outline:1px dashed rgba(210,153,34,.7);outline-offset:1px}
+  .cue.invalid{border-color:var(--bad)}
+  .cue-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:12px;color:var(--muted)}
+  .cue-head .idx{font-weight:700;color:var(--text)}
+  .cue-head .tm{font-variant-numeric:tabular-nums}
+  .cue-head input.t{width:74px;padding:4px 6px;font-size:12px}
+  .cue-head .spk-tag{margin-left:auto;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--text)}
+  .src{color:var(--muted);font-size:13px;margin-bottom:5px;white-space:pre-wrap}
+  .src[contenteditable]{outline:none;border-radius:4px;padding:2px 4px}
+  .src[contenteditable]:focus{background:#0d1117;box-shadow:0 0 0 1px var(--accent)}
+  textarea.trans{width:100%;min-height:46px;resize:vertical;font-size:15px;line-height:1.45}
+  .spk-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+  .spk-btn{border-radius:999px;padding:5px 12px;font-size:12px;background:#0d1117;border:1px solid var(--line);font-weight:600}
+  .spk-btn.s1.on{background:var(--spk1);border-color:var(--spk1);color:#04101f}
+  .spk-btn.s2.on{background:var(--spk2);border-color:var(--spk2);color:#221200}
+  .spk-btn.s3.on{background:var(--spk3);border-color:var(--spk3);color:#1a0b33}
+  .spk-btn.s4.on{background:var(--spk4);border-color:var(--spk4);color:#04210a}
+  .spk-btn.s5.on{background:var(--spk5);border-color:var(--spk5);color:#2b0603}
+  .spk-row .del{margin-left:auto}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .note{font-size:12px;color:var(--muted)}
+  #preview-frame{width:100%;height:360px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#000}
+  #success-box{border:1px solid rgba(63,185,80,.5);background:rgba(63,185,80,.08);border-radius:8px;padding:12px 14px;margin-top:10px}
+  #success-box a{word-break:break-all}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f6feb;color:#fff;
+         padding:9px 16px;border-radius:8px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  @media(max-width:700px){
+    .wrap{padding:10px}
+    header{padding:12px}
+    .cue-head .spk-tag{margin-left:0}
+    textarea.trans{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎧 Dub Review <span style="font-size:13px;font-weight:400;color:var(--muted)">speakers &amp; lines</span></h1>
+  <div class="sub">Check every sentence, fix who is speaking (and the translation if needed), then re-dub with the right voices. Skipping Gemini saves your free quota.</div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>1 · Load a transcript</h2>
+    <div class="row">
+      <label class="field grow" style="min-width:260px">Latest transcripts from this repo
+        <select id="cloud-select"><option value="">Loading…</option></select>
+      </label>
+      <button id="btn-load-cloud" style="align-self:flex-end">Load cloud transcript</button>
+      <label class="field grow" style="min-width:240px">…or paste a transcript JSON URL (raw / GitHub / release)
+        <input id="url-input" type="text" placeholder="https://raw.githubusercontent.com/…/docs/transcripts/xxx.json">
+      </label>
+      <button id="btn-load-url" style="align-self:flex-end">Load URL</button>
+      <label class="field" style="align-self:flex-end">…or open a downloaded JSON file
+        <input id="file-input" type="file" accept=".json,application/json" style="padding:5px">
+      </label>
+    </div>
+    <div id="load-status" class="status" style="margin-top:8px"></div>
+  </div>
+
+  <div id="editor" class="hidden">
+    <div class="card">
+      <div id="meta" class="row" style="justify-content:space-between"></div>
+      <div id="meta-chips" class="meta-chips"></div>
+      <div id="coverage-warning" class="status warn hidden" style="margin-top:8px"></div>
+      <div id="summary" class="summary"></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="toolbar" id="filters" style="margin:0"></div>
+        <div class="row">
+          <label class="note" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="only-edited"> show edited only</label>
+          <button id="btn-preview" class="small">▶ Original video</button>
+        </div>
+      </div>
+      <iframe id="preview-frame" class="hidden" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+
+    <div id="cues"></div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <button id="btn-add">+ Add missing sentence</button>
+        <div class="row">
+          <button id="btn-reset">Reset edits</button>
+          <button id="btn-download" class="primary">⬇ Download corrected JSON</button>
+          <button id="btn-copy">Copy JSON</button>
+        </div>
+      </div>
+      <div class="note" style="margin-top:8px">Download keeps everything in your browser. To re-dub without touching the workflow form, use step 3 below.</div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Re-dub settings (uses corrected speakers)</h2>
+      <div class="grid2">
+        <label class="field" style="min-width:260px">Original video URL (Drive link or direct MP4)
+          <input id="video-url" type="text" placeholder="https://drive.google.com/file/d/…/view">
+        </label>
+        <label class="field">Release tag
+          <input id="tag" type="text" placeholder="edited-hindi-1">
+        </label>
+        <label class="field" style="min-width:260px">Title
+          <input id="title" type="text" placeholder="Hindi Dub — corrected speakers">
+        </label>
+        <label class="field">Voice speed
+          <input id="voice-speed" type="number" step="0.05" min="0.8" max="2" value="1.2">
+        </label>
+        <label class="field">Original audio volume
+          <input id="orig-vol" type="number" step="0.05" min="0" max="1" value="0">
+        </label>
+        <label class="field" style="justify-content:center">Subtitles
+          <span class="note"><label><input type="checkbox" id="burn-subs"> burn subtitles into video</label></span>
+        </label>
+      </div>
+      <div class="note" style="margin-top:8px">Voices come from the loaded transcript: <span id="voices-note"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Publish &amp; re-dub from this page (optional, one click)</h2>
+      <div class="grid2">
+        <label class="field" style="min-width:280px">GitHub token (classic <code>repo</code> or fine-grained Contents read/write + Actions read/write)
+          <input id="token" type="password" placeholder="ghp_… (stored only in this browser if you tick Remember)" autocomplete="off">
+        </label>
+        <label class="field" style="justify-content:center">
+          <span class="note"><label><input type="checkbox" id="remember"> remember token in this browser (localStorage)</label></span>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="btn-publish" class="primary">🚀 Publish corrections &amp; start re-dub</button>
+        <span id="publish-status" class="status"></span>
+      </div>
+      <div id="success-box" class="hidden"></div>
+      <div class="note" style="margin-top:8px">This saves the corrected JSON to <code>reviews/</code> in the repo and starts <b>Translate video</b> with <code>transcript_url</code>, so Gemini transcription/translation is skipped and only TTS + mux run. No token? Just click <b>Download corrected JSON</b>, upload it to any public URL (or repo), and run the workflow with that <code>transcript_url</code>.</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const REPO = 'armaan83/alphapost-clone';
+const BRANCH = 'main';
+const MAX_VOICES_DEFAULT = 2;
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+let transcript = null;      // working copy
+let original = null;        // initial snapshot (with _id)
+let filter = 'all';
+let showEditedOnly = false;
+let uid = 1;
+
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escAttr(v){ return esc(v); }
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+function setStatus(el, msg, kind){ el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); }
+function fmt(t){
+  t = Math.max(0, Number(t) || 0);
+  const m = Math.floor(t / 60), s = t - m * 60;
+  return String(m).padStart(2,'0') + ':' + s.toFixed(1).padStart(4,'0');
+}
+function fmtLong(t){
+  t = Math.max(0, Number(t) || 0);
+  const m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + 'm ' + String(s).padStart(2,'0') + 's';
+}
+function normVoices(raw){
+  const out = {};
+  if (Array.isArray(raw)) {
+    raw.forEach((v, i) => { out[String(i+1)] = typeof v === 'string' ? {provider:null, voice:v} : (v || {}); });
+  } else if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw)) {
+      out[String(k)] = typeof v === 'string' ? {provider:null, voice:v} : {provider: (v && v.provider) || null, voice: (v && v.voice) || ''};
+    }
+  }
+  if (!Object.keys(out).length) out['1'] = {provider:null, voice:''};
+  return out;
+}
+function normTranscript(raw){
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.segments)) throw new Error('Not a translated_transcript.json (missing segments array)');
+  const t = JSON.parse(JSON.stringify(raw));
+  t.voices = normVoices(t.voices);
+  t.segments = t.segments.map(s => ({
+    _id: 'c' + (uid++),
+    start: Number(s.start) || 0,
+    end: Number(s.end) || 0,
+    translation: String(s.translation || ''),
+    source: String(s.source || ''),
+    speaker: String(s.speaker == null ? '1' : s.speaker),
+  })).sort((a,b) => (a.start - b.start) || (a.end - b.end));
+  return t;
+}
+function speakerIds(){
+  const ids = new Set(Object.keys(transcript.voices || {}));
+  transcript.segments.forEach(s => ids.add(String(s.speaker || '1')));
+  if (!ids.size) ids.add('1');
+  return Array.from(ids).sort((a,b) => Number(a) - Number(b) || a.localeCompare(b));
+}
+function voiceId(spk){
+  const v = (transcript.voices || {})[String(spk)];
+  if (!v) return '';
+  return typeof v === 'string' ? v : (v.voice || '');
+}
+function speakerLabel(spk){
+  const vid = voiceId(spk);
+  return 'Speaker ' + spk + (vid ? ' · ' + vid : ' (no voice)');
+}
+function spkClass(spk){
+  const n = Number(String(spk).replace(/\D/g, ''));
+  return (n >= 1 && n <= 4) ? 'spk-' + n : 'spk-0';
+}
+function origById(id){ return original ? original.segments.find(x => x._id === id) : null; }
+function isEdited(seg){
+  const o = origById(seg._id);
+  if (!o) return true;
+  return Math.abs(Number(seg.start) - o.start) > 0.0005 ||
+         Math.abs(Number(seg.end) - o.end) > 0.0005 ||
+         String(seg.speaker) !== String(o.speaker) ||
+         String(seg.translation) !== String(o.translation) ||
+         String(seg.source) !== String(o.source);
+}
+function isValid(seg){
+  return String(seg.translation || '').trim().length > 0 && Number(seg.end) > Number(seg.start) + 0.05;
+}
+
+function setTranscript(raw, sourceLabel){
+  try {
+    const t = normTranscript(raw);
+    transcript = t;
+    original = JSON.parse(JSON.stringify(t));
+    filter = 'all';
+    showEditedOnly = false;
+    $('#only-edited').checked = false;
+    $('#load-status').className = 'status ok';
+    $('#load-status').textContent = 'Loaded ' + t.segments.length + ' cues' + (sourceLabel ? ' from ' + sourceLabel : '');
+    $('#editor').classList.remove('hidden');
+    initEditorFields();
+    renderAll();
+  } catch (e) {
+    setStatus($('#load-status'), 'Could not load transcript: ' + e.message, 'err');
+  }
+}
+
+function defaultTag(){
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') +
+    '-' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0');
+  const rand = Math.random().toString(36).slice(2, 5);
+  return 'edited-' + (transcript.target_code || 'dub') + '-' + stamp + '-' + rand;
+}
+function initEditorFields(){
+  const t = transcript;
+  // Cover missing metadata sensibly
+  t.target_code = t.target_code || 'hi';
+  t.target_language = t.target_language || 'Hindi';
+  t.source_language = t.source_language || 'auto';
+  t.duration = Number(t.duration) || (t.segments.length ? t.segments[t.segments.length - 1].end : 0);
+  const vurl = $('#video-url');
+  if (!vurl.value.trim() && t.video_url && !String(t.video_url).startsWith('source.')) vurl.value = t.video_url;
+  $('#tag').value = defaultTag();
+  $('#title').value = (t.target_language || 'Dub') + ' Dub — corrected speakers';
+  $('#voice-speed').value = t.voice_speed || 1.2;
+  $('#voices-note').textContent = speakerIds().map(id => 'Speaker ' + id + ' → ' + (voiceId(id) || 'default')).join(' · ');
+  // Remember token is separate from transcript; restore saved token if any.
+  const saved = localStorage.getItem('dub_review_token');
+  if (saved && !$('#token').value) { $('#token').value = saved; $('#remember').checked = true; }
+}
+
+function renderMeta(){
+  const t = transcript;
+  const vids = Object.keys(t.voices || {}).map(k => String(k) + ': ' + voiceId(k)).join('  ·  ');
+  $('#meta').innerHTML =
+    '<div><b>' + esc(t.target_language || '') + '</b> <span class="note">(' + esc(t.target_code || '') + ')</span> ' +
+    '<span class="note">from ' + esc(t.source_language || 'auto') + '</span></div>' +
+    '<div class="note">Timeline ' + fmtLong(t.duration) + '</div>';
+  $('#meta-chips').innerHTML =
+    '<span class="chip">duration <b>' + fmtLong(t.duration) + '</b></span>' +
+    '<span class="chip">voices <b>' + esc(vids || '—') + '</b></span>' +
+    '<span class="chip">sync <b>' + esc(t.sync_mode || 'cue_timestamps') + '</b></span>' +
+    '<span class="chip">mode <b>' + esc(t.mode || 'dub') + '</b></span>';
+  // coverage warning for partial transcripts
+  const cw = $('#coverage-warning');
+  if (t.segments.length && t.duration > 0) {
+    const lastEnd = Math.max(...t.segments.map(s => Number(s.end) || 0));
+    const cov = lastEnd / t.duration;
+    if (cov < 0.88) {
+      cw.classList.remove('hidden');
+      cw.textContent = '⚠ This transcript only covers ' + fmtLong(lastEnd) + ' of ' + fmtLong(t.duration) +
+        ' (' + Math.round(cov * 100) + '%). The video after that point was probably not translated — check the run log or re-run translation before editing.';
+    } else {
+      cw.classList.add('hidden');
+    }
+  } else {
+    cw.classList.add('hidden');
+  }
+}
+
+function counts(){
+  const by = {};
+  let edited = 0, invalid = 0;
+  for (const s of transcript.segments) {
+    const id = String(s.speaker || '1');
+    by[id] = (by[id] || 0) + 1;
+    if (isEdited(s)) edited++;
+    if (!isValid(s)) invalid++;
+  }
+  return {by, edited, invalid};
+}
+function renderSummary(){
+  const {by, edited, invalid} = counts();
+  const ids = speakerIds();
+  const colors = {1:'var(--spk1)',2:'var(--spk2)',3:'var(--spk3)',4:'var(--spk4)'};
+  let html = '<span class="sum-pill">Cues <span class="n">' + transcript.segments.length + '</span></span>';
+  for (const id of ids) {
+    const c = colors[id] || 'var(--spk5)';
+    html += '<span class="sum-pill"><span class="legend" style="background:' + c + '"></span>' +
+            esc(speakerLabel(id)) + ' <span class="n">' + (by[id] || 0) + '</span></span>';
+  }
+  html += '<span class="sum-pill">Edited <span class="n">' + edited + '</span></span>';
+  if (invalid) html += '<span class="sum-pill" style="border-color:var(--bad);color:var(--bad)">Fix needed <span class="n">' + invalid + '</span></span>';
+  $('#summary').innerHTML = html;
+}
+function renderFilters(){
+  const ids = speakerIds();
+  const colors = {1:'var(--spk1)',2:'var(--spk2)',3:'var(--spk3)',4:'var(--spk4)'};
+  let html = '<button class="filter-btn small' + (filter === 'all' ? ' active' : '') + '" data-filter="all">All (' + transcript.segments.length + ')</button>';
+  for (const id of ids) {
+    const color = colors[id] || 'var(--spk5)';
+    const label = 'Speaker ' + id + (voiceId(id) ? ' · ' + voiceId(id) : '');
+    html += '<button class="filter-btn small' + (filter === String(id) ? ' active' : '') + '" data-filter="' + escAttr(id) + '">' +
+            '<span class="legend" style="background:' + color + '"></span>' + esc(label) + '</button>';
+  }
+  $('#filters').innerHTML = html;
+}
+
+function renderCues(){
+  const box = $('#cues');
+  const ids = speakerIds();
+  const rows = transcript.segments.filter(s => {
+    if (filter !== 'all' && String(s.speaker) !== String(filter)) return false;
+    if (showEditedOnly && !isEdited(s)) return false;
+    return true;
+  });
+  if (!rows.length) {
+    box.innerHTML = '<div class="card note">No sentences match this filter.</div>';
+    return;
+  }
+  const html = rows.map((s, idx) => {
+    const bank = Math.max(0, Math.min(4, Number(String(s.speaker).replace(/\D/g,'')) || 0));
+    const cls = (bank ? 'spk-' + bank : 'spk-0') + (isEdited(s) ? ' edited' : '') + (isValid(s) ? '' : ' invalid');
+    const spkBtns = ids.map(id => {
+      const b = Math.max(0, Math.min(4, Number(String(id).replace(/\D/g,'')) || 0));
+      const on = String(id) === String(s.speaker);
+      const nm = voiceId(id) || ('Speaker ' + id);
+      return '<button type="button" class="spk-btn s' + (b || 1) + (on ? ' on' : '') + '" data-spk="' + escAttr(id) + '">' +
+             'Speaker ' + esc(id) + ' · ' + esc(nm) + '</button>';
+    }).join('');
+    return '<div class="cue ' + cls + '" data-id="' + escAttr(s._id) + '">' +
+      '<div class="cue-head">' +
+        '<span class="idx">#' + (idx + 1) + '</span>' +
+        '<span class="tm js-range">' + fmt(s.start) + ' → ' + fmt(s.end) + '</span>' +
+        '<span class="note">start</span><input class="t js-start" type="number" step="0.05" min="0" value="' + Number(s.start).toFixed(2) + '" title="Start seconds">' +
+        '<span class="note">end</span><input class="t js-end" type="number" step="0.05" min="0" value="' + Number(s.end).toFixed(2) + '" title="End seconds">' +
+        '<span class="spk-tag js-spk-tag">' + esc(speakerLabel(s.speaker)) + '</span>' +
+      '</div>' +
+      '<div class="src" contenteditable="true" spellcheck="false" title="Original text (editable)" data-placeholder="original text">' + esc(s.source || '') + '</div>' +
+      '<textarea class="trans js-trans" spellcheck="false" placeholder="Translation (must not be empty)">' + esc(s.translation || '') + '</textarea>' +
+      '<div class="spk-row">' + spkBtns +
+        '<button type="button" class="small danger del js-del" title="Delete this sentence">✕ Delete</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.innerHTML = html;
+}
+
+function refreshDynamic(){
+  renderSummary();
+  renderMeta();
+}
+
+function segFromEl(el){ return transcript.segments.find(s => s._id === el.dataset.id); }
+function refreshCueRow(el){
+  const seg = segFromEl(el);
+  if (!seg) return;
+  const c = Number(String(seg.speaker).replace(/\D/g,'')) || 0;
+  el.className = 'cue ' + (c ? 'spk-' + c : 'spk-0') + (isEdited(seg) ? ' edited' : '') + (isValid(seg) ? '' : ' invalid');
+  $('.js-range', el).textContent = fmt(seg.start) + ' → ' + fmt(seg.end);
+  $('.js-spk-tag', el).textContent = speakerLabel(seg.speaker);
+  $$('.spk-btn', el).forEach(b => b.classList.toggle('on', String(b.dataset.spk) === String(seg.speaker)));
+}
+
+function renderAll(){ refreshDynamic(); renderFilters(); renderCues(); }
+
+// ---- cue editing events (delegated) ----
+$('#cues').addEventListener('click', e => {
+  const el = e.target.closest('.cue'); if (!el) return;
+  const seg = segFromEl(el); if (!seg) return;
+  const spkBtn = e.target.closest('.spk-btn');
+  if (spkBtn) {
+    seg.speaker = String(spkBtn.dataset.spk);
+    refreshCueRow(el); refreshDynamic();
+    return;
+  }
+  if (e.target.closest('.js-del')) {
+    if (!confirm('Delete this sentence from the dub?')) return;
+    const id = seg._id;
+    transcript.segments = transcript.segments.filter(s => s._id !== id);
+    renderAll();
+  }
+});
+$('#cues').addEventListener('input', e => {
+  const el = e.target.closest('.cue'); if (!el) return;
+  const seg = segFromEl(el); if (!seg) return;
+  if (e.target.classList.contains('js-trans')) seg.translation = e.target.value;
+  else if (e.target.classList.contains('js-start')) seg.start = Number(e.target.value) || 0;
+  else if (e.target.classList.contains('js-end')) seg.end = Number(e.target.value) || 0;
+  else if (e.target.classList.contains('src')) seg.source = e.target.textContent.trim();
+  else return;
+  refreshCueRow(el); refreshDynamic();
+});
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.filter-btn'); if (!b) return;
+  filter = b.dataset.filter;
+  renderFilters(); renderCues();
+});
+$('#only-edited').addEventListener('change', e => { showEditedOnly = e.target.checked; renderCues(); });
+
+$('#btn-add').addEventListener('click', () => {
+  const segs = transcript.segments;
+  const last = segs.length ? Math.max(...segs.map(s => Number(s.end) || 0)) : 0;
+  const start = Math.min(Math.max(0, last + 0.2), Math.max(0, (Number(transcript.duration) || last + 3) - 1));
+  const newSeg = { _id: 'c' + (uid++), start: Math.round(start * 100) / 100, end: Math.round((start + 2) * 100) / 100,
+                   translation: '', source: '', speaker: String(speakerIds()[0] || '1') };
+  transcript.segments.push(newSeg);
+  transcript.segments.sort((a,b) => (a.start - b.start) || (a.end - b.end));
+  filter = 'all'; showEditedOnly = false; $('#only-edited').checked = false;
+  renderAll();
+  const el = $('.cue[data-id="' + newSeg._id + '"]');
+  if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); $('.js-trans', el).focus(); }
+  toast('Added a sentence — fill its times and translation');
+});
+
+$('#btn-reset').addEventListener('click', () => {
+  if (!confirm('Undo all speaker / text / timing edits and restore the loaded transcript?')) return;
+  transcript = JSON.parse(JSON.stringify(original));
+  filter = 'all'; showEditedOnly = false; $('#only-edited').checked = false;
+  renderAll(); toast('All edits reset');
+});
+
+// ---- export ----
+function buildCorrectedTranscript(){
+  const out = {
+    video_url: $('#video-url').value.trim() || transcript.video_url || '',
+    target_language: transcript.target_language || '',
+    target_code: transcript.target_code || '',
+    source_language: transcript.source_language || 'auto',
+    mode: 'dub',
+    duration: Number(transcript.duration) || 0,
+    detect_speakers: true,
+    speaker_count: Math.max(1, speakerIds().length),
+    voices: JSON.parse(JSON.stringify(transcript.voices || {})),
+    segments: transcript.segments.map(s => ({
+      start: Math.round(Number(s.start) * 1000) / 1000,
+      end: Math.round(Number(s.end) * 1000) / 1000,
+      translation: String(s.translation || '').trim(),
+      source: String(s.source || '').trim(),
+      speaker: String(s.speaker || '1'),
+    })),
+  };
+  return out;
+}
+function downloadText(name, text, mime){
+  const blob = new Blob([text], {type: mime || 'application/json;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$('#btn-download').addEventListener('click', () => {
+  const out = buildCorrectedTranscript();
+  const base = (transcript.target_code || 'dub') + '-corrected-transcript.json';
+  downloadText(base, JSON.stringify(out, null, 2));
+  toast('Downloaded ' + base);
+});
+$('#btn-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(buildCorrectedTranscript(), null, 2));
+    toast('Corrected JSON copied');
+  } catch (e) { toast('Clipboard unavailable — use Download'); }
+});
+
+// ---- original video preview ----
+function previewUrl(url){
+  url = (url || '').trim();
+  const m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/) || url.match(/drive\.google\.com\/open\?id=([^&#]+)/) || url.match(/[?&]id=([^&#]+)/);
+  if (m && /drive\.google\.com/.test(url)) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  return url;
+}
+$('#btn-preview').addEventListener('click', () => {
+  const frame = $('#preview-frame');
+  const url = previewUrl($('#video-url').value);
+  if (!url) { toast('Add the original video URL in step 2 first'); return; }
+  if (frame.classList.contains('hidden') || frame.dataset.src !== url) {
+    frame.dataset.src = url;
+    frame.src = url;
+    frame.classList.remove('hidden');
+    $('#btn-preview').textContent = '▼ Hide original video';
+  } else {
+    frame.classList.add('hidden');
+    $('#btn-preview').textContent = '▶ Original video';
+  }
+});
+$('#video-url').addEventListener('change', () => {
+  const frame = $('#preview-frame');
+  if (!frame.classList.contains('hidden')) {
+    frame.dataset.src = '';
+    frame.classList.add('hidden');
+    $('#btn-preview').textContent = '▶ Original video';
+  }
+});
+
+// ---- loaders ----
+async function loadFromUrl(url, label, quiet){
+  if (!quiet) setStatus($('#load-status'), 'Loading ' + (label || url) + '…');
+  try {
+    const res = await fetch(url, {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    let json; try { json = JSON.parse(text); } catch (e) { throw new Error('response is not valid JSON'); }
+    setTranscript(json, label || url);
+    if (label) toast('Loaded ' + label);
+  } catch (e) {
+    setStatus($('#load-status'), 'Could not fetch ' + (label || url) + ': ' + e.message +
+      '. If this is a GitHub Release link, download the JSON file from the release and open it with “open a downloaded JSON file”.', 'err');
+  }
+}
+async function loadCloudList(){
+  const sel = $('#cloud-select'), btn = $('#btn-load-cloud');
+  const params = new URLSearchParams(location.search);
+  const fromQuery = params.get('t') || params.get('transcript');
+  if (fromQuery) {
+    $('#url-input').value = fromQuery;
+    await loadFromUrl(fromQuery, 'URL parameter');
+  }
+  try {
+    const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/docs/transcripts?ref=' + BRANCH, {cache:'no-store'});
+    if (res.status === 404) {
+      sel.innerHTML = '<option value="">No transcripts saved yet</option>';
+      btn.disabled = true;
+      if (!fromQuery) setStatus($('#load-status'), 'No cloud transcripts yet. Paste a URL or open a downloaded JSON file below.');
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const items = await res.json();
+    const files = (Array.isArray(items) ? items : []).filter(x => x && x.type === 'file' && /\.json$/i.test(x.name))
+      .sort((a,b) => b.name.localeCompare(a.name));
+    if (!files.length) {
+      sel.innerHTML = '<option value="">No transcripts saved yet</option>';
+      btn.disabled = true;
+      if (!fromQuery) setStatus($('#load-status'), 'No cloud transcripts yet. Paste a URL or open a downloaded JSON file below.');
+      return;
+    }
+    sel.innerHTML = files.map(f => '<option value="' + escAttr(f.download_url || f.html_url) + '">' + esc(f.name.replace(/\.json$/i, '')) + '</option>').join('');
+    btn.disabled = false;
+    if (!fromQuery) {
+      setStatus($('#load-status'), files.length + ' transcript(s) available — newest is loaded automatically.', 'ok');
+      await loadFromUrl(files[0].download_url, files[0].name, true);
+    }
+  } catch (e) {
+    sel.innerHTML = '<option value="">Could not reach GitHub API</option>';
+    btn.disabled = true;
+    if (!fromQuery) setStatus($('#load-status'), 'Could not load the cloud transcript list (' + e.message + '). Paste a raw JSON URL or open a downloaded file instead.', 'err');
+  }
+}
+$('#btn-load-cloud').addEventListener('click', () => {
+  const url = $('#cloud-select').value;
+  if (url) loadFromUrl(url, $('#cloud-select').selectedOptions[0]?.textContent || 'cloud transcript');
+});
+$('#cloud-select').addEventListener('change', () => {
+  const url = $('#cloud-select').value;
+  if (url) loadFromUrl(url, $('#cloud-select').selectedOptions[0]?.textContent || 'cloud transcript');
+});
+$('#btn-load-url').addEventListener('click', () => {
+  const url = $('#url-input').value.trim();
+  if (!url) { toast('Paste a transcript JSON URL first'); return; }
+  loadFromUrl(url);
+});
+$('#url-input').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-load-url').click(); });
+$('#file-input').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const json = JSON.parse(String(reader.result));
+      setTranscript(json, file.name);
+    } catch (err) {
+      setStatus($('#load-status'), 'Could not parse ' + file.name + ': ' + err.message, 'err');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+});
+
+// ---- publish & re-dub ----
+function b64unicode(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+function safeTag(v){
+  return String(v || '').trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || ('edit-' + Date.now());
+}
+async function github(token, path, opts){
+  opts = opts || {};
+  const res = await fetch('https://api.github.com' + path, {
+    method: opts.method || 'GET',
+    headers: Object.assign({
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token,
+      'User-Agent': 'dub-review-ui',
+    }, opts.body ? {'Content-Type': 'application/json'} : {}, opts.headers || {}),
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const text = await res.text();
+  let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!res.ok) {
+    const msg = (data && data.message) || res.statusText || ('HTTP ' + res.status);
+    const err = new Error(msg + ' (HTTP ' + res.status + ')');
+    err.status = res.status; err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+$('#btn-publish').addEventListener('click', async () => {
+  const st = $('#publish-status'), okBox = $('#success-box');
+  okBox.classList.add('hidden'); okBox.innerHTML = '';
+  if (!transcript || !transcript.segments.length) { setStatus(st, 'Load a transcript first.', 'err'); return; }
+  const videoUrl = $('#video-url').value.trim();
+  if (!videoUrl) { setStatus(st, 'Fill in the original video URL (step 2).', 'err'); $('#video-url').focus(); return; }
+  const bad = transcript.segments.filter(s => !isValid(s));
+  if (transcript.segments.some(s => !String(s.translation || '').trim())) {
+    setStatus(st, 'Some sentences have an empty translation. Fill or delete them first.', 'err'); return;
+  }
+  if (transcript.segments.some(s => !(Number(s.end) > Number(s.start)))) {
+    setStatus(st, 'Some sentences have end time ≤ start time. Fix the red rows first.', 'err'); return;
+  }
+  const token = $('#token').value.trim();
+  if (!token) { setStatus(st, 'Paste a GitHub token (or use Download JSON instead).', 'err'); $('#token').focus(); return; }
+  const remember = $('#remember').checked;
+  try {
+    if (remember) localStorage.setItem('dub_review_token', token);
+    else localStorage.removeItem('dub_review_token');
+  } catch (e) {}
+
+  const tag = safeTag($('#tag').value || ('edit-' + Date.now()));
+  $('#tag').value = tag;
+  const title = $('#title').value.trim() || ((transcript.target_language || 'Dub') + ' Dub — corrected speakers');
+  const voiceSpeed = Math.max(0.8, Math.min(2, Number($('#voice-speed').value) || 1.2));
+  const origVol = Math.max(0, Math.min(1, Number($('#orig-vol').value) || 0));
+  const burn = $('#burn-subs').checked;
+  const suffix = Math.random().toString(36).slice(2, 6);
+  const reviewPath = 'reviews/' + tag + '-' + suffix + '.json';
+  const out = buildCorrectedTranscript();
+  const ids = speakerIds();
+  const voice1 = voiceId(ids[0] || '1') || 'hi-IN-MadhurNeural';
+  const voice2 = ids.length > 1 ? (voiceId(ids[1]) || '') : '';
+  const inputs = {
+    video_url: videoUrl,
+    transcript_url: '',
+    target_language: transcript.target_code || 'hi',
+    source_language: transcript.source_language || 'auto',
+    mode: 'dub',
+    voice_provider: 'edge',
+    voice_1: 'default',
+    voice_1_custom: voice1,
+    voice_2: voice2 ? 'none' : 'none',
+    voice_2_custom: voice2,
+    speaker_count: String(Math.max(ids.length, ...transcript.segments.map(s => Number(String(s.speaker).replace(/\D/g,'')) || 1))),
+    original_volume: String(origVol),
+    voice_speed: String(voiceSpeed),
+    burn_subtitles: burn,
+    tag: tag,
+    title: title,
+  };
+
+  try {
+    setStatus(st, 'Saving corrected transcript to GitHub…');
+    $('#btn-publish').disabled = true;
+    const put = await github(token, '/repos/' + REPO + '/contents/' + reviewPath, {
+      method: 'PUT',
+      body: {message: 'Add corrected transcript for re-dub: ' + tag, content: b64unicode(JSON.stringify(out, null, 2)), branch: BRANCH},
+    });
+    const rawUrl = (put && put.content && put.content.download_url) ||
+      ('https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + reviewPath);
+    const commitUrl = (put && put.commit && put.commit.html_url) || '';
+    inputs.transcript_url = rawUrl;
+
+    setStatus(st, 'Starting workflow Translate video…');
+    await github(token, '/repos/' + REPO + '/actions/workflows/translate-video.yml/dispatches', {
+      method: 'POST', body: {ref: BRANCH, inputs: inputs},
+    });
+    const actionsUrl = 'https://github.com/' + REPO + '/actions/workflows/translate-video.yml';
+    const releaseUrl = 'https://github.com/' + REPO + '/releases/tag/translate-' + encodeURIComponent(tag);
+    setStatus(st, 'Re-dub started ✓', 'ok');
+    okBox.classList.remove('hidden');
+    okBox.innerHTML =
+      '<b>✅ Saved &amp; started.</b> The workflow is re-dubbing with your corrected speakers (no Gemini transcription needed).<br>' +
+      '<div class="note" style="margin-top:6px">Transcript commit: ' + (commitUrl ? '<a target="_blank" rel="noopener" href="' + escAttr(commitUrl) + '">view commit</a> · ' : '') +
+      '<a target="_blank" rel="noopener" href="' + escAttr(rawUrl) + '">raw JSON</a></div>' +
+      '<div style="margin-top:8px"><a target="_blank" rel="noopener" href="' + escAttr(actionsUrl) + '">→ Watch Actions runs</a> · ' +
+      '<a target="_blank" rel="noopener" href="' + escAttr(releaseUrl) + '">→ Release translate-' + esc(tag) + '</a></div>' +
+      '<div class="note" style="margin-top:6px">Usually ready in ~3–5 minutes. You will also get the Telegram notification with the release link when it finishes.</div>';
+    $('#tag').value = defaultTag(); // next publish gets a fresh tag/path
+  } catch (e) {
+    let msg = e.message;
+    if (e.status === 401) msg += ' — token is invalid or expired.';
+    if (e.status === 403) msg += ' — token needs Contents: read/write and Actions: read/write on ' + REPO + '.';
+    if (e.status === 404) msg += ' — repo not found or token lacks access.';
+    setStatus(st, 'Failed: ' + msg, 'err');
+  } finally {
+    $('#btn-publish').disabled = false;
+  }
+});
+
+// Initialize
+loadCloudList();
+</script>
+</body>
+</html>

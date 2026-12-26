@@ -455,8 +455,13 @@ def normalise_segments(raw, chunk_duration, offset):
 
 
 def translate_chunk(chunk, target_info, source_language, models, keys, workdir,
-                    detect_speakers=False, speaker_count=0):
-    """Transcribe + translate one audio chunk with Gemini. Returns segments or None."""
+                    detect_speakers=False, speaker_count=0, model_state=None):
+    """Transcribe + translate one audio chunk with Gemini. Returns segments or None.
+
+    Rotates across every (model, key) pair. A model/key that returns 429 or
+    5xx is put on a short cooldown and the next model is tried immediately,
+    so one model's per-minute limit cannot leave a chunk untranslated.
+    """
     cache = os.path.join(workdir, 'translate', f'chunk_{chunk["index"]:03d}.json')
     if os.path.isfile(cache):
         try:
@@ -491,11 +496,34 @@ def translate_chunk(chunk, target_info, source_language, models, keys, workdir,
         },
     }
 
-    max_attempts = max(3, int(os.environ.get('TRANSLATE_MAX_ATTEMPTS', '4')))
+    if model_state is None:
+        model_state = {}
+    cooldown = model_state.setdefault('cooldown', {})
+    total_pairs = max(1, len(models) * len(keys))
+    max_attempts = max(total_pairs + 2, int(os.environ.get('TRANSLATE_MAX_ATTEMPTS', '0') or 0))
     attempt = 0
+    wait_rounds = 0
     while attempt < max_attempts:
-        model = models[attempt % len(models)]
-        key = keys[(attempt // len(models)) % len(keys)]
+        now = time.time()
+        pair = None
+        for step in range(total_pairs):
+            idx = (attempt + step) % total_pairs
+            cand_model = models[idx % len(models)]
+            cand_key = keys[(idx // len(models)) % len(keys)]
+            key_id = hashlib.sha256(cand_key.encode('utf-8')).hexdigest()[:8]
+            if cooldown.get((cand_model, key_id), 0) <= now:
+                pair = (cand_model, cand_key, cand_model, key_id)
+                break
+        if pair is None:
+            soonest = min(cooldown.values()) if cooldown else now
+            wait_s = max(1.0, min(70.0, soonest - now))
+            if wait_rounds >= 2:
+                break
+            wait_rounds += 1
+            log(f'chunk {chunk["index"]+1}: all Gemini models rate-limited, waiting {wait_s:.0f}s')
+            time.sleep(wait_s)
+            continue
+        model, key, _, key_id = pair
         url = f'{GEMINI_BASE}/models/{urllib.parse.quote(model)}:generateContent'
         resp, code = http_json(url, body, {'x-goog-api-key': key}, timeout=240)
         if code == 200:
@@ -516,9 +544,15 @@ def translate_chunk(chunk, target_info, source_language, models, keys, workdir,
                                'segments': segs}, f, ensure_ascii=False, indent=1)
                 log(f'chunk {chunk["index"]+1} translated ({model}, {len(segs)} cues)')
                 return segs
-            log(f'chunk {chunk["index"]+1} returned no usable segments ({model}); retrying')
-        elif code in (429, 500, 502, 503, 504):
-            log(f'chunk {chunk["index"]+1} Gemini busy/limit HTTP {code} ({model}): {err_message(resp)[:120]}')
+            log(f'chunk {chunk["index"]+1} returned no usable segments ({model}); trying next model')
+        elif code == 429:
+            log(f'chunk {chunk["index"]+1} Gemini quota/rate limit HTTP 429 ({model}) - trying next model')
+            cooldown[(model, key_id)] = time.time() + 65
+            time.sleep(1.0)
+        elif code in (500, 502, 503, 504):
+            log(f'chunk {chunk["index"]+1} Gemini busy HTTP {code} ({model}) - trying next model')
+            cooldown[(model, key_id)] = time.time() + 15
+            time.sleep(1.0)
         else:
             log(f'chunk {chunk["index"]+1} Gemini HTTP {code} ({model}): {err_message(resp)[:180]}')
             # Some Gemini endpoints reject JSON response mode together with audio
@@ -530,12 +564,12 @@ def translate_chunk(chunk, target_info, source_language, models, keys, workdir,
                 log('retrying without responseMimeType')
                 continue
             if code in (400, 401, 403):
-                # Bad key/request: try another key/model once, otherwise give up.
+                cooldown[(model, key_id)] = time.time() + 600
                 if len(keys) == 1 and len(models) == 1:
                     return None
         attempt += 1
-        if attempt < max_attempts:
-            time.sleep(min(45, 5 * (2 ** (attempt - 1))))
+        if attempt < max_attempts and code not in (429, 500, 502, 503, 504):
+            time.sleep(min(15, 3 * (2 ** min(attempt - 1, 3))))
     log(f'chunk {chunk["index"]+1} could not be translated - keeping original sound there')
     return None
 
@@ -1283,13 +1317,27 @@ def main():
         # Two configured voices most likely mean a 2-speaker video.
         speaker_count = len(voices_map)
 
-    models = [payload.get('translate_model')] if payload.get('translate_model') else None
-    if not models:
-        models = [m.strip() for m in os.environ.get('TRANSLATE_MODELS', '').split(',') if m.strip()]
-    if not models:
-        models = [os.environ.get('TRANSLATE_MODEL', 'gemini-3.5-flash')]
-    if not models[0]:
-        models = ['gemini-3.5-flash']
+    env_models = [m.strip() for m in os.environ.get('TRANSLATE_MODELS', '').split(',') if m.strip()]
+    if not env_models:
+        env_models = [m.strip() for m in os.environ.get('TRANSLATE_MODEL', '').split(',') if m.strip()]
+    if payload.get('translate_models'):
+        models = [str(m).strip() for m in payload['translate_models'] if str(m).strip()]
+    elif payload.get('translate_model'):
+        models = [str(payload['translate_model']).strip()]
+    elif env_models:
+        models = env_models
+    else:
+        # Free-tier quota is per model: if one is rate-limited (HTTP 429),
+        # the next model takes over instead of leaving the chunk untranslated.
+        models = [
+            'gemini-3.5-flash',
+            'gemini-3.5-flash-lite',
+            'gemini-3.1-flash-lite',
+            'gemini-3-flash-preview',
+            'gemini-flash-lite-latest',
+            'gemini-3.1-flash-lite-preview',
+        ]
+    log('translation models: ' + ', '.join(models))
 
     outdir = os.path.abspath(args.outdir)
     workdir = os.path.join(outdir, '_work')
@@ -1348,19 +1396,62 @@ def main():
     log(f'{len(chunks)} audio chunk(s) of {chunk_seconds:.0f}s')
 
     # 3. Transcribe + translate each chunk with Gemini (resume-safe cache).
+    #    If payload.transcript_url is given, use that corrected transcript
+    #    (edited speakers / translations from the review UI) instead.
     keys = gemini_keys()
     segments = []
     translated_chunks = 0
     untranslated_regions = []
-    for ch in chunks:
-        segs = translate_chunk(ch, target_info, source_language, models, keys, workdir,
-                               detect_speakers=detect_speakers, speaker_count=speaker_count)
-        if segs:
-            translated_chunks += 1
-            segments.extend(segs)
-        else:
-            untranslated_regions.append((ch['start'], ch['end']))
-    segments.sort(key=lambda s: (s['start'], s['end']))
+    corrected_url = (payload.get('transcript_url') or '').strip()
+    if corrected_url:
+        tpath = os.path.join(workdir, 'corrected_transcript.json')
+        if not os.path.isfile(tpath):
+            download(corrected_url, tpath)
+        try:
+            tdata = json.load(open(tpath, encoding='utf-8'))
+        except Exception as e:
+            raise SystemExit(f'could not read transcript_url JSON: {e}')
+        raw_segs = tdata.get('segments') if isinstance(tdata, dict) else None
+        if not isinstance(raw_segs, list) or not raw_segs:
+            raise SystemExit('transcript_url JSON has no segments')
+        for it in raw_segs:
+            if not isinstance(it, dict):
+                continue
+            tr = str(it.get('translation') or '').strip()
+            if not tr:
+                continue
+            try:
+                st = float(it.get('start'))
+                en = float(it.get('end'))
+            except Exception:
+                continue
+            st = max(0.0, min(st, duration - 0.1))
+            en = max(st + 0.1, min(en, duration))
+            spk = str(it.get('speaker', it.get('speaker_id', '1')) or '1').strip()
+            m = re.search(r'\d+', spk)
+            spk = m.group(0) if m else '1'
+            segments.append({'start': round(st, 3), 'end': round(en, 3),
+                             'translation': tr,
+                             'source': str(it.get('source') or '').strip(),
+                             'speaker': spk})
+        segments.sort(key=lambda s: (s['start'], s['end']))
+        if not segments:
+            raise SystemExit('transcript_url JSON had no usable (start, end, translation) segments')
+        translated_chunks = len(chunks)
+        log(f'using corrected transcript from transcript_url ({len(segments)} cues) - '
+            f'skipping Gemini transcription/translation')
+    else:
+        model_state = {}
+        for ch in chunks:
+            segs = translate_chunk(ch, target_info, source_language, models, keys, workdir,
+                                   detect_speakers=detect_speakers, speaker_count=speaker_count,
+                                   model_state=model_state)
+            if segs:
+                translated_chunks += 1
+                segments.extend(segs)
+            else:
+                untranslated_regions.append((ch['start'], ch['end']))
+        segments.sort(key=lambda s: (s['start'], s['end']))
     if not segments:
         raise SystemExit('No translatable speech found (or Gemini unavailable). '
                          'Check GEMINI_KEY and the video audio.')
@@ -1382,6 +1473,7 @@ def main():
               max_chars=subtitle_max_chars)
 
     transcript = {
+        'video_url': video_url,
         'target_language': target_info['name'],
         'target_code': target_info['code'],
         'source_language': source_language,

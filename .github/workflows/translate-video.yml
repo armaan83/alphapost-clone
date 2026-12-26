@@ -233,6 +233,11 @@ on:
         description: 'OPTIONAL: public URL of a full JSON payload (overrides the fields above)'
         required: false
         type: string
+      transcript_url:
+        description: 'OPTIONAL: public URL of a corrected translated_transcript.json (skips Gemini transcription/translation; re-dubs exact edited cues)'
+        required: false
+        default: ''
+        type: string
       tag:
         description: 'Run tag used as the release tag (e.g. 2026-12-24)'
         required: true
@@ -278,6 +283,7 @@ jobs:
         env:
           INPUT_VIDEO_URL: ${{ inputs.video_url }}
           INPUT_PAYLOAD_URL: ${{ inputs.payload_url }}
+          INPUT_TRANSCRIPT_URL: ${{ inputs.transcript_url }}
           INPUT_TARGET_LANGUAGE: ${{ inputs.target_language }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_VOICE_PROVIDER: ${{ inputs.voice_provider }}
@@ -310,6 +316,9 @@ jobs:
               'voice_speed': float(os.environ.get('INPUT_VOICE_SPEED') or '1.2'),
               'burn_subtitles': (os.environ.get('INPUT_BURN_SUBTITLES') or 'false').strip().lower() == 'true',
           }
+          transcript_url = (os.environ.get('INPUT_TRANSCRIPT_URL') or '').strip()
+          if transcript_url:
+              payload['transcript_url'] = transcript_url
           def pick_voice(raw):
               value = (raw or '').strip()
               if not value:
@@ -405,12 +414,52 @@ jobs:
           body: |
             Translated video produced on a GitHub Actions runner (cloud-only).
             Payload tag: ${{ inputs.tag }}
+            Review / fix speakers: https://armaan83.github.io/alphapost-clone/review.html
           files: |
             out/translated.mp4
             out/translated.srt
             out/translated_transcript.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save transcript for review UI
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, urllib.request
+          repo = os.environ.get('REPO') or 'armaan83/alphapost-clone'
+          raw_tag = os.environ.get('TAG') or 'run'
+          tag = ''.join(c if (c.isalnum() or c in '-_.') else '-' for c in raw_tag).strip('-') or 'run'
+          path = 'docs/transcripts/' + tag + '.json'
+          token = os.environ.get('GITHUB_TOKEN', '')
+          try:
+              data = open('out/translated_transcript.json', 'rb').read()
+              b64 = base64.b64encode(data).decode('ascii')
+              api = 'https://api.github.com/repos/' + repo + '/contents/' + path
+              headers = {'Authorization': 'Bearer ' + token,
+                         'Accept': 'application/vnd.github+json',
+                         'User-Agent': 'alphapost-translate'}
+              sha = None
+              try:
+                  req = urllib.request.Request(api, headers=headers)
+                  sha = json.load(urllib.request.urlopen(req, timeout=30)).get('sha')
+              except Exception:
+                  pass
+              body = {'message': 'Add transcript for review UI: ' + tag,
+                      'content': b64, 'branch': 'main'}
+              if sha:
+                  body['sha'] = sha
+              req = urllib.request.Request(api, data=json.dumps(body).encode('utf-8'),
+                                           method='PUT',
+                                           headers={**headers, 'Content-Type': 'application/json'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print('saved transcript for review UI:', path, r.status)
+          except Exception as e:
+              print('WARN: could not save transcript for review UI:', e)
+          PY
 
       - name: Notify Telegram
         if: env.TG_TOKEN != '' && env.TG_CHAT != ''
