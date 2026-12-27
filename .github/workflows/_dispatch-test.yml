@@ -1,0 +1,22 @@
+name: temp dispatch test
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch telegram-bot with GITHUB_TOKEN
+        run: |
+          code=$(curl -sS -o /tmp/out -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            -H 'Content-Type: application/json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/telegram-bot.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"loop_seconds":"3"}}')
+          echo "dispatch HTTP $code"
+          cat /tmp/out || true
+          test "$code" = "204"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
