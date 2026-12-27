@@ -1,0 +1,1522 @@
+{
+ "video_url": "https://drive.google.com/file/d/1y-PdR-RXqsMDY1xnSd8KsLOVyRZAKAg1/view?usp=sharing",
+ "target_language": "English",
+ "target_code": "en",
+ "source_language": "auto",
+ "mode": "dub",
+ "duration": 297.0761,
+ "detect_speakers": true,
+ "speaker_count": 2,
+ "voices": {
+  "1": {
+   "provider": null,
+   "voice": "en-US-AndrewNeural"
+  },
+  "2": {
+   "provider": null,
+   "voice": "en-US-AvaNeural"
+  }
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.978,
+   "translation": "Success, brothers. Let's welcome the manager and experience the joy of middle-aged men here. So happy.",
+   "source": "成功了兄弟们，接大管长，体验一下我们这边中年男人的快乐，老开心了。",
+   "speaker": "1"
+  },
+  {
+   "start": 4.978,
+   "end": 5.905,
+   "translation": "So happy. Let's go.",
+   "source": "老开心了，走。",
+   "speaker": "2"
+  },
+  {
+   "start": 5.905,
+   "end": 8.882,
+   "translation": "Look, chicken barbecue, chicken barbecue. Are you busy, boss?",
+   "source": "你看，鸡肉烧烤，鸡肉烧烤，忙不忙？老板。",
+   "speaker": "1"
+  },
+  {
+   "start": 8.882,
+   "end": 9.418,
+   "translation": "Hey, hello.",
+   "source": "哎，你好。",
+   "speaker": "2"
+  },
+  {
+   "start": 9.418,
+   "end": 11.126,
+   "translation": "Do you know each other? Yes, we do.",
+   "source": "认识啊？认识认识。",
+   "speaker": "1"
+  },
+  {
+   "start": 11.126,
+   "end": 11.761,
+   "translation": "Hello, hello.",
+   "source": "你好你好。",
+   "speaker": "2"
+  },
+  {
+   "start": 11.761,
+   "end": 16.153,
+   "translation": "Boss, can we do this? The two of us have big appetites. Can you give us a 200-yuan buffet?",
+   "source": "老板你看能不能这样，就我们两个人胃口比较大，能不能给我们200块钱吃个自助餐？",
+   "speaker": "1"
+  },
+  {
+   "start": 16.153,
+   "end": 16.69,
+   "translation": "No problem.",
+   "source": "没问题。",
+   "speaker": "2"
+  },
+  {
+   "start": 16.69,
+   "end": 18.398,
+   "translation": "Then we'll choose whatever we want.",
+   "source": "那我们随便选了。",
+   "speaker": "1"
+  },
+  {
+   "start": 18.398,
+   "end": 26.255,
+   "translation": "Okay, but after you choose, let me tell you, the two of us will arm wrestle. If you can beat me tonight, this meal is on me. If you lose, you have to pay double.",
+   "source": "好，但是选完我跟你说，我们两个来办手腕，你今晚能赢我，这一顿我请客，如果你输了，你得付双倍的费用。",
+   "speaker": "2"
+  },
+  {
+   "start": 26.255,
+   "end": 26.791,
+   "translation": "Pay double?",
+   "source": "付双倍的费用？",
+   "speaker": "1"
+  },
+  {
+   "start": 26.791,
+   "end": 28.499,
+   "translation": "Yes, are you good at arm wrestling?",
+   "source": "对，你办手腕利不利害？",
+   "speaker": "2"
+  },
+  {
+   "start": 28.499,
+   "end": 29.036,
+   "translation": "Not really.",
+   "source": "不厉害。",
+   "speaker": "1"
+  },
+  {
+   "start": 29.036,
+   "end": 31.525,
+   "translation": "Then boss, you choose him. I'm terrifyingly strong.",
+   "source": "那老板你选他，我我强的可怕。",
+   "speaker": "1"
+  },
+  {
+   "start": 31.525,
+   "end": 32.452,
+   "translation": "You're that strong?",
+   "source": "你这么强？",
+   "speaker": "2"
+  },
+  {
+   "start": 32.452,
+   "end": 33.379,
+   "translation": "Alright then, boss.",
+   "source": "那行吧老板。",
+   "speaker": "1"
+  },
+  {
+   "start": 33.379,
+   "end": 37.283,
+   "translation": "Boss, you can also grill hairy crabs here? I've never eaten grilled hairy crabs.",
+   "source": "老板你这边大闸蟹也能烤，我从来没有吃过烤的大闸蟹。",
+   "speaker": "1"
+  },
+  {
+   "start": 37.283,
+   "end": 44.847,
+   "translation": "Then you have to try it. Here are the dragon-ten-cakes, beef shank, beef inner strip, beef sirloin, and brisket fat. Oh, your barbecue stall is not simple.",
+   "source": "那你得试一下，这边是钓龙十饼，牛腱子，牛内条，牛西冷，胸口油。哦，你这个烧烤摊不简单啊。",
+   "speaker": "1"
+  },
+  {
+   "start": 44.847,
+   "end": 46.458,
+   "translation": "Then try our chicken skin shrimp.",
+   "source": "那你试一下我们的这个鸡皮虾。",
+   "speaker": "2"
+  },
+  {
+   "start": 46.458,
+   "end": 49.093,
+   "translation": "Hey, I've never eaten this. Then grill it first, boss.",
+   "source": "哎，我这个没吃过哎，那先烤着呗老板。",
+   "speaker": "1"
+  },
+  {
+   "start": 49.093,
+   "end": 50.118,
+   "translation": "Sure, let's grill it.",
+   "source": "可以，烤着呗。",
+   "speaker": "2"
+  },
+  {
+   "start": 50.118,
+   "end": 51.143,
+   "translation": "Do you want it spicy?",
+   "source": "要不要辣的？",
+   "speaker": "1"
+  },
+  {
+   "start": 51.143,
+   "end": 52.265,
+   "translation": "Can you eat spicy food?",
+   "source": "你能吃辣不？",
+   "speaker": "2"
+  },
+  {
+   "start": 52.265,
+   "end": 53.388,
+   "translation": "I can't eat spicy food.",
+   "source": "我不能吃辣。",
+   "speaker": "1"
+  },
+  {
+   "start": 53.388,
+   "end": 54.656,
+   "translation": "Oh, I won't eat it either.",
+   "source": "哦，我也不吃了。",
+   "speaker": "2"
+  },
+  {
+   "start": 54.656,
+   "end": 55.486,
+   "translation": "Sit in the basin.",
+   "source": "上盆里面坐一下。",
+   "speaker": "1"
+  },
+  {
+   "start": 55.486,
+   "end": 56.316,
+   "translation": "Okay, okay, okay.",
+   "source": "好，好，好。",
+   "speaker": "2"
+  },
+  {
+   "start": 56.316,
+   "end": 56.999,
+   "translation": "Director Guan.",
+   "source": "管导。",
+   "speaker": "1"
+  },
+  {
+   "start": 56.999,
+   "end": 57.299,
+   "translation": "Hey.",
+   "source": "哎。",
+   "speaker": "2"
+  },
+  {
+   "start": 57.299,
+   "end": 59.732,
+   "translation": "What kind of alcohol have you had in mainland China?",
+   "source": "大陆这边喝过什么酒？",
+   "speaker": "1"
+  },
+  {
+   "start": 59.732,
+   "end": 62.123,
+   "translation": "I've had both strong-aroma and sauce-aroma types.",
+   "source": "农香的酱香的都喝过。",
+   "speaker": "2"
+  },
+  {
+   "start": 62.123,
+   "end": 64.953,
+   "translation": "Today I'll let you drink a multi-grain one, small Wuliang.",
+   "source": "今天给你喝一个多粮的，小五粮。",
+   "speaker": "1"
+  },
+  {
+   "start": 64.953,
+   "end": 66.856,
+   "translation": "Wow, I can smell the fragrance already.",
+   "source": "哇，这个就闻到香味了。",
+   "speaker": "2"
+  },
+  {
+   "start": 66.856,
+   "end": 68.028,
+   "translation": "This one is sweet, come.",
+   "source": "这有甜的，来。",
+   "speaker": "1"
+  },
+  {
+   "start": 68.028,
+   "end": 68.613,
+   "translation": "Is it sweet?",
+   "source": "是不是甜的？",
+   "speaker": "1"
+  },
+  {
+   "start": 68.613,
+   "end": 68.913,
+   "translation": "Sweet.",
+   "source": "甜的。",
+   "speaker": "2"
+  },
+  {
+   "start": 68.913,
+   "end": 70.468,
+   "translation": "Ah, let's have some carbs first.",
+   "source": "啊，先搞个碳水。",
+   "speaker": "1"
+  },
+  {
+   "start": 70.468,
+   "end": 73.103,
+   "translation": "Meat is not a staple food, let's have half a barbecue.",
+   "source": "肉不是主食，烧烤搞一半。",
+   "speaker": "2"
+  },
+  {
+   "start": 73.103,
+   "end": 74.713,
+   "translation": "Then I'll give you half a garlic.",
+   "source": "那再半个蒜给你。",
+   "speaker": "1"
+  },
+  {
+   "start": 74.713,
+   "end": 80.325,
+   "translation": "Like in Taiwan, are there any roadside stalls where you can sit down, have a couple of drinks, and eat some dishes?",
+   "source": "像台湾这边，让你能坐下来喝两口的，吃点菜的路边摊这种有没有？",
+   "speaker": "1"
+  },
+  {
+   "start": 80.325,
+   "end": 82.57,
+   "translation": "Not many, most are these stir-fry restaurants.",
+   "source": "没有很多，大部分还是这种热炒店。",
+   "speaker": "2"
+  },
+  {
+   "start": 82.57,
+   "end": 82.87,
+   "translation": "Ah.",
+   "source": "啊。",
+   "speaker": "1"
+  },
+  {
+   "start": 82.87,
+   "end": 83.741,
+   "translation": "Stir-fry restaurants.",
+   "source": "热炒店。",
+   "speaker": "2"
+  },
+  {
+   "start": 83.741,
+   "end": 86.767,
+   "translation": "Actually, for the manager, I should call him old squad leader.",
+   "source": "其实管长呢，我得叫他声老班长了。",
+   "speaker": "1"
+  },
+  {
+   "start": 86.767,
+   "end": 88.426,
+   "translation": "The manager is a soldier from '98.",
+   "source": "管长是98年的兵。",
+   "speaker": "1"
+  },
+  {
+   "start": 88.426,
+   "end": 90.232,
+   "translation": "How many years have you served there?",
+   "source": "这当几年你们那边？",
+   "speaker": "1"
+  },
+  {
+   "start": 90.232,
+   "end": 91.159,
+   "translation": "3 and a half years.",
+   "source": "3年半。",
+   "speaker": "2"
+  },
+  {
+   "start": 91.159,
+   "end": 92.672,
+   "translation": "Then there's still half a year.",
+   "source": "那还有半年呢。",
+   "speaker": "1"
+  },
+  {
+   "start": 92.672,
+   "end": 94.087,
+   "translation": "Half a year is just a little.",
+   "source": "半年就少许。",
+   "speaker": "2"
+  },
+  {
+   "start": 94.087,
+   "end": 97.405,
+   "translation": "Try this, it's chicken skin on the outside and shrimp on the inside.",
+   "source": "尝尝这个，它外面是鸡皮，里面是虾。",
+   "speaker": "1"
+  },
+  {
+   "start": 97.405,
+   "end": 98.04,
+   "translation": "This is good.",
+   "source": "这好。",
+   "speaker": "2"
+  },
+  {
+   "start": 98.04,
+   "end": 99.26,
+   "translation": "This is quite particular.",
+   "source": "这个有讲究啊。",
+   "speaker": "1"
+  },
+  {
+   "start": 99.26,
+   "end": 100.626,
+   "translation": "Do you have this over there?",
+   "source": "你们那边有没有这个？",
+   "speaker": "1"
+  },
+  {
+   "start": 100.626,
+   "end": 103.359,
+   "translation": "Barbecue is completely different from the barbecue here.",
+   "source": "烧烤就是跟这边的烧烤完全不同。",
+   "speaker": "2"
+  },
+  {
+   "start": 103.359,
+   "end": 106.726,
+   "translation": "According to your Taiwan, how much NTD would this meal cost me today?",
+   "source": "照你们台湾，今天我这一顿，大概要多少台币？",
+   "speaker": "1"
+  },
+  {
+   "start": 106.726,
+   "end": 107.849,
+   "translation": "It would be 1500, 2000.",
+   "source": "要1500，2000吧。",
+   "speaker": "2"
+  },
+  {
+   "start": 107.849,
+   "end": 108.581,
+   "translation": "Working people.",
+   "source": "上班人。",
+   "speaker": "1"
+  },
+  {
+   "start": 108.581,
+   "end": 109.313,
+   "translation": "About the same.",
+   "source": "差不多一样。",
+   "speaker": "2"
+  },
+  {
+   "start": 109.313,
+   "end": 111.118,
+   "translation": "What time do you usually go to sleep?",
+   "source": "你的作息一般是几点睡觉？",
+   "speaker": "1"
+  },
+  {
+   "start": 111.118,
+   "end": 113.022,
+   "translation": "In Taiwan, it might be until 5 o'clock.",
+   "source": "在台湾的话可能要到5点。",
+   "speaker": "2"
+  },
+  {
+   "start": 113.022,
+   "end": 114.974,
+   "translation": "It's earlier here, about 1 or 2 o'clock.",
+   "source": "这边就比较早，大约就1、2点。",
+   "speaker": "2"
+  },
+  {
+   "start": 114.974,
+   "end": 117.755,
+   "translation": "We're about the same, it won't be earlier than 3 o'clock.",
+   "source": "我们差不多，也不会早于3点吧。",
+   "speaker": "1"
+  },
+  {
+   "start": 117.755,
+   "end": 120.0,
+   "translation": "Doing this online is especially, especially...",
+   "source": "做这个网络都特别特别。",
+   "speaker": "2"
+  },
+  {
+   "start": 120.0,
+   "end": 124.0,
+   "translation": "After work, we go to practice first then drink. What do you drink there?",
+   "source": "我们在那边收工后，先去况一场，练完再唍一点，像你们在那边唍什么酒？",
+   "speaker": "1"
+  },
+  {
+   "start": 124.0,
+   "end": 128.0,
+   "translation": "Mostly sorghum wine, at most whiskey.",
+   "source": "一般唍后酒，顶多就是高梁酒，还有就是那个威士忌。",
+   "speaker": "2"
+  },
+  {
+   "start": 128.0,
+   "end": 131.5,
+   "translation": "We drink. Before 33, I sold liquor well.",
+   "source": "我们都是唍酒啊，33岁前，其实我白酒销得很好，",
+   "speaker": "1"
+  },
+  {
+   "start": 131.5,
+   "end": 135.0,
+   "translation": "Now at my age, I drink less and less.",
+   "source": "现在这个年龄到了我越唍越际，越唍越际。",
+   "speaker": "1"
+  },
+  {
+   "start": 135.0,
+   "end": 137.5,
+   "translation": "Trying liquor on the mainland surprised me.",
+   "source": "不过我来大陆这边尝过很多白酒，我觉得很惊苡，",
+   "speaker": "2"
+  },
+  {
+   "start": 137.5,
+   "end": 140.0,
+   "translation": "Taiwan mostly has sorghum like Dagao Xiaogou.",
+   "source": "台湾最多就是高梁类，大高小勾啊，",
+   "speaker": "2"
+  },
+  {
+   "start": 140.0,
+   "end": 145.0,
+   "translation": "The mainland has so many types, like nongxiang, qingxiang, and fine categories.",
+   "source": "大陆有很多不一样，仅么浓香清香，仅么香啊，还有细分有仅么仅么仅么？",
+   "speaker": "2"
+  },
+  {
+   "start": 145.0,
+   "end": 148.0,
+   "translation": "When I was visiting bases, they asked what I usually drink.",
+   "source": "可是那时候我在各个基地都反思说，他说滑哥你平时唍什么酒？",
+   "speaker": "1"
+  },
+  {
+   "start": 148.0,
+   "end": 151.0,
+   "translation": "We just drink cheap stuff, around dozens of yuan is fine.",
+   "source": "我们真的就自己就唍几十块钱的，那几十块钱也可以吧？",
+   "speaker": "1"
+  },
+  {
+   "start": 151.0,
+   "end": 154.0,
+   "translation": "Just dozens of yuan, it tastes okay.",
+   "source": "就几十块钱，就几十块钱，好吃还不像，",
+   "speaker": "1"
+  },
+  {
+   "start": 154.0,
+   "end": 156.0,
+   "translation": "Hangover.",
+   "source": "骸痛。",
+   "speaker": "1"
+  },
+  {
+   "start": 157.0,
+   "end": 158.0,
+   "translation": "You spend New Year in Taiwan?",
+   "source": "过年是在台灣？",
+   "speaker": "1"
+  },
+  {
+   "start": 158.0,
+   "end": 159.0,
+   "translation": "Spend it in Taiwan.",
+   "source": "台湾过。",
+   "speaker": "2"
+  },
+  {
+   "start": 159.0,
+   "end": 161.0,
+   "translation": "Is New Year different there compared to here?",
+   "source": "那么过年跟这边有沢有什么不一样？",
+   "speaker": "1"
+  },
+  {
+   "start": 161.0,
+   "end": 162.5,
+   "translation": "New Year is totally different.",
+   "source": "过年都大杀不同。",
+   "speaker": "2"
+  },
+  {
+   "start": 162.5,
+   "end": 165.5,
+   "translation": "It feels less festive. Many people don't believe in it anymore, so no festive vibe in Shanghai.",
+   "source": "我觉得越来越沢有年味。评论区认为很多人都不会再相信，所以沢有年味了，上海。",
+   "speaker": "2"
+  },
+  {
+   "start": 165.5,
+   "end": 168.0,
+   "translation": "City empties out for New Year, very quiet.",
+   "source": "一刀过年空城，太幽默了。",
+   "speaker": "2"
+  },
+  {
+   "start": 170.0,
+   "end": 172.5,
+   "translation": "After New Year I organized a 100-person 100-day 1-million event.",
+   "source": "过完年我办了个百人百日百万。",
+   "speaker": "2"
+  },
+  {
+   "start": 172.5,
+   "end": 176.5,
+   "translation": "Working hard.",
+   "source": "努力。",
+   "speaker": "1"
+  },
+  {
+   "start": 240.0,
+   "end": 241.25,
+   "translation": "Who's here?",
+   "source": "谁 在 这 里 ?",
+   "speaker": "1"
+  },
+  {
+   "start": 245.48,
+   "end": 246.13,
+   "translation": "The rubbing is powerful.",
+   "source": "抹 的 是 有 力 的 .",
+   "speaker": "1"
+  },
+  {
+   "start": 246.31,
+   "end": 246.94,
+   "translation": "Oh yes, yes.",
+   "source": "哦 对 呀 对 呀 .",
+   "speaker": "2"
+  },
+  {
+   "start": 247.37,
+   "end": 247.74,
+   "translation": "This is quite savvy.",
+   "source": "这 挺 懂 啊 .",
+   "speaker": "2"
+  },
+  {
+   "start": 247.84,
+   "end": 248.14,
+   "translation": "All right, I've got no strength here.",
+   "source": "行 了 我 这 没 力 了 .",
+   "speaker": "1"
+  },
+  {
+   "start": 248.14,
+   "end": 249.38,
+   "translation": "Other massages are much more.",
+   "source": "其他 按摩 按得 多 了 .",
+   "speaker": "1"
+  }
+ ],
+ "sync_mode": "cue_timestamps",
+ "voice_speed": 1.2,
+ "tts_batches": [
+  {
+   "start": 0.0,
+   "end": 4.978,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 0.0,
+   "placed_end": 4.94,
+   "speed": 1.308
+  },
+  {
+   "start": 4.978,
+   "end": 5.905,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 4.98,
+   "placed_end": 5.87,
+   "speed": 1.997
+  },
+  {
+   "start": 5.905,
+   "end": 8.882,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 5.91,
+   "placed_end": 8.85,
+   "speed": 1.35
+  },
+  {
+   "start": 8.882,
+   "end": 9.418,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 8.88,
+   "placed_end": 9.38,
+   "speed": 1.57
+  },
+  {
+   "start": 9.418,
+   "end": 11.126,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 9.42,
+   "placed_end": 11.09,
+   "speed": 1.385
+  },
+  {
+   "start": 11.126,
+   "end": 11.761,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 11.13,
+   "placed_end": 11.72,
+   "speed": 1.483
+  },
+  {
+   "start": 11.761,
+   "end": 16.153,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 11.76,
+   "placed_end": 16.11,
+   "speed": 1.323
+  },
+  {
+   "start": 16.153,
+   "end": 16.69,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 16.15,
+   "placed_end": 16.67,
+   "speed": 1.677
+  },
+  {
+   "start": 16.69,
+   "end": 18.398,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 16.69,
+   "placed_end": 17.86,
+   "speed": 1.2
+  },
+  {
+   "start": 18.398,
+   "end": 26.255,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 18.4,
+   "placed_end": 26.09,
+   "speed": 1.2
+  },
+  {
+   "start": 26.255,
+   "end": 26.791,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 26.25,
+   "placed_end": 26.69,
+   "speed": 1.2
+  },
+  {
+   "start": 26.791,
+   "end": 28.499,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 26.79,
+   "placed_end": 28.29,
+   "speed": 1.2
+  },
+  {
+   "start": 28.499,
+   "end": 29.036,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 28.5,
+   "placed_end": 29.01,
+   "speed": 1.2
+  },
+  {
+   "start": 29.036,
+   "end": 31.525,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 29.04,
+   "placed_end": 31.5,
+   "speed": 1.346
+  },
+  {
+   "start": 31.525,
+   "end": 32.452,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 31.52,
+   "placed_end": 32.27,
+   "speed": 1.2
+  },
+  {
+   "start": 32.452,
+   "end": 33.379,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 32.45,
+   "placed_end": 33.34,
+   "speed": 1.571
+  },
+  {
+   "start": 33.379,
+   "end": 37.283,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 33.38,
+   "placed_end": 37.17,
+   "speed": 1.2
+  },
+  {
+   "start": 37.283,
+   "end": 44.847,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 37.28,
+   "placed_end": 44.81,
+   "speed": 1.297
+  },
+  {
+   "start": 44.847,
+   "end": 46.458,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 44.85,
+   "placed_end": 46.23,
+   "speed": 1.2
+  },
+  {
+   "start": 46.458,
+   "end": 49.093,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 46.46,
+   "placed_end": 49.06,
+   "speed": 1.427
+  },
+  {
+   "start": 49.093,
+   "end": 50.118,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 49.09,
+   "placed_end": 50.08,
+   "speed": 1.2
+  },
+  {
+   "start": 50.118,
+   "end": 51.143,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 50.12,
+   "placed_end": 50.97,
+   "speed": 1.2
+  },
+  {
+   "start": 51.143,
+   "end": 52.265,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 51.14,
+   "placed_end": 52.23,
+   "speed": 1.207
+  },
+  {
+   "start": 52.265,
+   "end": 53.388,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 52.27,
+   "placed_end": 53.36,
+   "speed": 1.264
+  },
+  {
+   "start": 53.388,
+   "end": 54.656,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 53.39,
+   "placed_end": 54.62,
+   "speed": 1.229
+  },
+  {
+   "start": 54.656,
+   "end": 55.486,
+   "speaker": "1",
+   "provider": null,
+   "voiced": false,
+   "placed_start": null,
+   "placed_end": null,
+   "speed": null
+  },
+  {
+   "start": 55.486,
+   "end": 56.316,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 55.49,
+   "placed_end": 56.28,
+   "speed": 1.415
+  },
+  {
+   "start": 56.316,
+   "end": 56.999,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 56.32,
+   "placed_end": 56.97,
+   "speed": 1.25
+  },
+  {
+   "start": 56.999,
+   "end": 57.299,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 57.0,
+   "placed_end": 57.26,
+   "speed": 1.542
+  },
+  {
+   "start": 57.299,
+   "end": 59.732,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 57.3,
+   "placed_end": 59.37,
+   "speed": 1.2
+  },
+  {
+   "start": 59.732,
+   "end": 62.123,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 59.73,
+   "placed_end": 62.09,
+   "speed": 1.219
+  },
+  {
+   "start": 62.123,
+   "end": 64.953,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 62.12,
+   "placed_end": 64.53,
+   "speed": 1.2
+  },
+  {
+   "start": 64.953,
+   "end": 66.856,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 64.95,
+   "placed_end": 66.82,
+   "speed": 1.297
+  },
+  {
+   "start": 66.856,
+   "end": 68.028,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 66.86,
+   "placed_end": 67.99,
+   "speed": 1.282
+  },
+  {
+   "start": 68.028,
+   "end": 68.613,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 68.03,
+   "placed_end": 68.56,
+   "speed": 1.2
+  },
+  {
+   "start": 68.613,
+   "end": 68.913,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 68.61,
+   "placed_end": 68.88,
+   "speed": 2.031
+  },
+  {
+   "start": 68.913,
+   "end": 70.468,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 68.91,
+   "placed_end": 70.43,
+   "speed": 1.255
+  },
+  {
+   "start": 70.468,
+   "end": 73.103,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 70.47,
+   "placed_end": 73.06,
+   "speed": 1.2
+  },
+  {
+   "start": 73.103,
+   "end": 74.713,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 73.1,
+   "placed_end": 74.11,
+   "speed": 1.2
+  },
+  {
+   "start": 74.713,
+   "end": 80.325,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 74.71,
+   "placed_end": 79.9,
+   "speed": 1.2
+  },
+  {
+   "start": 80.325,
+   "end": 82.57,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 80.33,
+   "placed_end": 82.55,
+   "speed": 1.217
+  },
+  {
+   "start": 82.57,
+   "end": 82.87,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 82.57,
+   "placed_end": 82.83,
+   "speed": 1.2
+  },
+  {
+   "start": 82.87,
+   "end": 83.741,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 82.87,
+   "placed_end": 83.71,
+   "speed": 1.667
+  },
+  {
+   "start": 83.741,
+   "end": 86.767,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 83.74,
+   "placed_end": 86.46,
+   "speed": 1.2
+  },
+  {
+   "start": 86.767,
+   "end": 88.426,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 86.77,
+   "placed_end": 88.39,
+   "speed": 1.303
+  },
+  {
+   "start": 88.426,
+   "end": 90.232,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 88.43,
+   "placed_end": 89.6,
+   "speed": 1.2
+  },
+  {
+   "start": 90.232,
+   "end": 91.159,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 90.23,
+   "placed_end": 91.12,
+   "speed": 1.802
+  },
+  {
+   "start": 91.159,
+   "end": 92.672,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 91.16,
+   "placed_end": 92.17,
+   "speed": 1.2
+  },
+  {
+   "start": 92.672,
+   "end": 94.087,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 92.67,
+   "placed_end": 94.01,
+   "speed": 1.2
+  },
+  {
+   "start": 94.087,
+   "end": 97.405,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 94.09,
+   "placed_end": 96.99,
+   "speed": 1.2
+  },
+  {
+   "start": 97.405,
+   "end": 98.04,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 97.41,
+   "placed_end": 98.0,
+   "speed": 1.2
+  },
+  {
+   "start": 98.04,
+   "end": 99.26,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 98.04,
+   "placed_end": 99.11,
+   "speed": 1.2
+  },
+  {
+   "start": 99.26,
+   "end": 100.626,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 99.26,
+   "placed_end": 100.02,
+   "speed": 1.2
+  },
+  {
+   "start": 100.626,
+   "end": 103.359,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 100.63,
+   "placed_end": 103.0,
+   "speed": 1.2
+  },
+  {
+   "start": 103.359,
+   "end": 106.726,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 103.36,
+   "placed_end": 106.28,
+   "speed": 1.2
+  },
+  {
+   "start": 106.726,
+   "end": 107.849,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 106.73,
+   "placed_end": 107.81,
+   "speed": 2.0
+  },
+  {
+   "start": 107.849,
+   "end": 108.581,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 107.85,
+   "placed_end": 108.5,
+   "speed": 1.2
+  },
+  {
+   "start": 108.581,
+   "end": 109.313,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 108.58,
+   "placed_end": 109.28,
+   "speed": 1.318
+  },
+  {
+   "start": 109.313,
+   "end": 111.118,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 109.31,
+   "placed_end": 110.66,
+   "speed": 1.2
+  },
+  {
+   "start": 111.118,
+   "end": 113.022,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 111.12,
+   "placed_end": 112.99,
+   "speed": 1.409
+  },
+  {
+   "start": 113.022,
+   "end": 114.974,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 113.02,
+   "placed_end": 114.94,
+   "speed": 1.373
+  },
+  {
+   "start": 114.974,
+   "end": 117.755,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 114.97,
+   "placed_end": 117.45,
+   "speed": 1.2
+  },
+  {
+   "start": 117.755,
+   "end": 120.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 117.75,
+   "placed_end": 119.81,
+   "speed": 1.2
+  },
+  {
+   "start": 120.0,
+   "end": 124.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 120.0,
+   "placed_end": 123.32,
+   "speed": 1.2
+  },
+  {
+   "start": 124.0,
+   "end": 128.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 124.0,
+   "placed_end": 125.93,
+   "speed": 1.2
+  },
+  {
+   "start": 128.0,
+   "end": 131.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 128.0,
+   "placed_end": 130.85,
+   "speed": 1.2
+  },
+  {
+   "start": 131.5,
+   "end": 135.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 131.5,
+   "placed_end": 133.34,
+   "speed": 1.2
+  },
+  {
+   "start": 135.0,
+   "end": 137.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 135.0,
+   "placed_end": 136.96,
+   "speed": 1.2
+  },
+  {
+   "start": 137.5,
+   "end": 140.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 137.5,
+   "placed_end": 139.83,
+   "speed": 1.2
+  },
+  {
+   "start": 140.0,
+   "end": 145.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 140.0,
+   "placed_end": 144.56,
+   "speed": 1.2
+  },
+  {
+   "start": 145.0,
+   "end": 148.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 145.0,
+   "placed_end": 147.61,
+   "speed": 1.2
+  },
+  {
+   "start": 148.0,
+   "end": 151.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 148.0,
+   "placed_end": 150.55,
+   "speed": 1.2
+  },
+  {
+   "start": 151.0,
+   "end": 154.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 151.0,
+   "placed_end": 152.67,
+   "speed": 1.2
+  },
+  {
+   "start": 154.0,
+   "end": 156.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 154.0,
+   "placed_end": 154.44,
+   "speed": 1.2
+  },
+  {
+   "start": 157.0,
+   "end": 158.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 157.0,
+   "placed_end": 157.96,
+   "speed": 1.423
+  },
+  {
+   "start": 158.0,
+   "end": 159.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 158.0,
+   "placed_end": 158.97,
+   "speed": 1.263
+  },
+  {
+   "start": 159.0,
+   "end": 161.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 159.0,
+   "placed_end": 160.35,
+   "speed": 1.2
+  },
+  {
+   "start": 161.0,
+   "end": 162.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 161.0,
+   "placed_end": 162.35,
+   "speed": 1.2
+  },
+  {
+   "start": 162.5,
+   "end": 165.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 162.5,
+   "placed_end": 165.46,
+   "speed": 1.933
+  },
+  {
+   "start": 165.5,
+   "end": 168.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 165.5,
+   "placed_end": 167.65,
+   "speed": 1.2
+  },
+  {
+   "start": 170.0,
+   "end": 172.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 170.0,
+   "placed_end": 172.48,
+   "speed": 2.171
+  },
+  {
+   "start": 172.5,
+   "end": 176.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 172.5,
+   "placed_end": 173.12,
+   "speed": 1.2
+  },
+  {
+   "start": 240.0,
+   "end": 241.25,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 240.0,
+   "placed_end": 240.38,
+   "speed": 1.2
+  },
+  {
+   "start": 245.48,
+   "end": 246.13,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 245.48,
+   "placed_end": 246.28,
+   "speed": 1.522
+  },
+  {
+   "start": 246.31,
+   "end": 246.94,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 246.31,
+   "placed_end": 247.28,
+   "speed": 1.2
+  },
+  {
+   "start": 247.37,
+   "end": 247.74,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 247.37,
+   "placed_end": 247.8,
+   "speed": 2.973
+  },
+  {
+   "start": 247.84,
+   "end": 248.14,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 247.84,
+   "placed_end": 248.11,
+   "speed": 6.611
+  },
+  {
+   "start": 248.14,
+   "end": 249.38,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 248.14,
+   "placed_end": 249.47,
+   "speed": 1.2
+  }
+ ]
+}
