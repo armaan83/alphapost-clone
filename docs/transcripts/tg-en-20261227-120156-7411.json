@@ -1,0 +1,1539 @@
+{
+ "video_url": "https://drive.google.com/file/d/1JIyaLrZdZEHvjnZbVNGF8KsYIJvsBHCr/view?usp=sharing",
+ "target_language": "English",
+ "target_code": "en",
+ "source_language": "auto",
+ "mode": "dub",
+ "duration": 367.833333,
+ "detect_speakers": true,
+ "speaker_count": 2,
+ "voices": {
+  "1": {
+   "provider": null,
+   "voice": "en-US-AndrewNeural"
+  },
+  "2": {
+   "provider": null,
+   "voice": "en-US-AvaNeural"
+  }
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.342,
+   "translation": "So we're heading to the Arctic Circle.",
+   "source": "所以我们算是出发到北极圈下雪，世界上那么住美的面前。",
+   "speaker": "1"
+  },
+  {
+   "start": 2.342,
+   "end": 4.253,
+   "translation": "This trip saved a lot of money.",
+   "source": "我这次去还挺朁票钱的，就",
+   "speaker": "1"
+  },
+  {
+   "start": 4.253,
+   "end": 5.3,
+   "translation": "Got it for 6,000.",
+   "source": "6千块钱拿下，",
+   "speaker": "1"
+  },
+  {
+   "start": 5.3,
+   "end": 7.026,
+   "translation": "We were the first batch out,",
+   "source": "我们还是第一网出，",
+   "speaker": "1"
+  },
+  {
+   "start": 7.026,
+   "end": 8.875,
+   "translation": "then tens of thousands joined.",
+   "source": "到了几万大爆发。",
+   "speaker": "1"
+  },
+  {
+   "start": 8.875,
+   "end": 10.909,
+   "translation": "My ticket price was a real steal,",
+   "source": "我算是不行，在上面用真真正正笔，",
+   "speaker": "1"
+  },
+  {
+   "start": 10.909,
+   "end": 12.758,
+   "translation": "let's see if I have my iPhone.",
+   "source": "丟了看我有沢有iPhone 北极圈",
+   "speaker": "1"
+  },
+  {
+   "start": 12.758,
+   "end": 14.052,
+   "translation": "Borispolis, let's go!",
+   "source": "阿罗斯波尔斯克，Let's go!",
+   "speaker": "1"
+  },
+  {
+   "start": 14.052,
+   "end": 14.607,
+   "translation": "Let's go!",
+   "source": "Let's go!",
+   "speaker": "2"
+  },
+  {
+   "start": 14.607,
+   "end": 19.291,
+   "translation": "Mysterious Arctic Circle, Alaska's miracle, whose face is on the right edge.",
+   "source": "神秘的北极圈，阿拉斯加的神迹，谁的脸出现在右边的边缘。",
+   "speaker": "1"
+  },
+  {
+   "start": 19.291,
+   "end": 20.647,
+   "translation": "Right in front of him.",
+   "source": "煮熟的在他面前。",
+   "speaker": "1"
+  },
+  {
+   "start": 20.647,
+   "end": 25.948,
+   "translation": "No degree needed, no verification, no assets, just grab our passports, simple as that.",
+   "source": "不用学力，不用验证，不用资产，我们直接拿上护照，整个就是更好。",
+   "speaker": "1"
+  },
+  {
+   "start": 25.948,
+   "end": 29.522,
+   "translation": "It's Visa-free transit, they give you a little white slip.",
+   "source": "是提签通关唊，他会给你一个小白条子的。",
+   "speaker": "2"
+  },
+  {
+   "start": 29.522,
+   "end": 31.371,
+   "translation": "Oh right, there's Chinese too.",
+   "source": "对哦，有中文哦。",
+   "speaker": "2"
+  },
+  {
+   "start": 31.371,
+   "end": 39.014,
+   "translation": "Bought it 5 days in advance, let's show our stats: St. Petersburg to Moscow, total 3,600, full version coming from Shenzhen.",
+   "source": "这次好像是提前五天母买的，给他晒一下我们的战绩，是圣比得堡达到，莫斯科出种，总共是3600，深圳接叔发个完整版下珲。",
+   "speaker": "1"
+  },
+  {
+   "start": 39.014,
+   "end": 44.561,
+   "translation": "Moscow-St. Pete flights usually cost around 30,000, we even had a little hiccup this time.",
+   "source": "我们在莫斯科士林内的话，长年都在300千元左右，这次我们甚至出了点小插曲，",
+   "speaker": "1"
+  },
+  {
+   "start": 44.561,
+   "end": 46.841,
+   "translation": "We bought it on the day for 390 yuan.",
+   "source": "我们当天母买甚至母买390元。",
+   "speaker": "1"
+  },
+  {
+   "start": 46.841,
+   "end": 50.539,
+   "translation": "10 hours before departure, the flight was suddenly canceled.",
+   "source": "出发前10小时，航班突然取消。",
+   "speaker": "2"
+  },
+  {
+   "start": 50.539,
+   "end": 53.498,
+   "translation": "We bought one for over 300, now issuing tickets.",
+   "source": "我们养就尚买了300多，现在出票",
+   "speaker": "1"
+  },
+  {
+   "start": 53.498,
+   "end": 57.196,
+   "translation": "Everyone watch our second episode, St. Petersburg to Moscow.",
+   "source": "所有人参看我们第二集啊，圣比得堡到莫斯科的。",
+   "speaker": "2"
+  },
+  {
+   "start": 57.196,
+   "end": 58.983,
+   "translation": "Oh my god, the ad is so good!",
+   "source": "我的天啊，广告词太好了！",
+   "speaker": "1"
+  },
+  {
+   "start": 58.983,
+   "end": 61.941,
+   "translation": "And everybody, all the way... chasing the light!",
+   "source": "And everybody，怎么一路···直接就在追击光！",
+   "speaker": "1"
+  },
+  {
+   "start": 61.941,
+   "end": 64.961,
+   "translation": "I really saw it, must take you to see the lights!",
+   "source": "我真的看到了，一定要带你去看光！",
+   "speaker": "2"
+  },
+  {
+   "start": 64.961,
+   "end": 65.261,
+   "translation": "And",
+   "source": "And",
+   "speaker": "2"
+  },
+  {
+   "start": 65.261,
+   "end": 65.701,
+   "translation": "everybody",
+   "source": "everybody",
+   "speaker": "1"
+  },
+  {
+   "start": 65.701,
+   "end": 66.81,
+   "translation": "all the way there.",
+   "source": "一路达到。",
+   "speaker": "1"
+  },
+  {
+   "start": 66.81,
+   "end": 68.536,
+   "translation": "Which one looks better? Huh,",
+   "source": "是哪个比较好看的？哼，",
+   "speaker": "1"
+  },
+  {
+   "start": 68.536,
+   "end": 79.384,
+   "translation": "because when we went to Iceland, the green wasn't obvious at all, I only caught it in photos, let me tell everyone it's a few optical illusions, I apologize to the whole world,",
+   "source": "因为我们去冰岛的时候，那个绿色是完全不明显的，就是我只是拍照片拍了，我给大家讲是几光片局，我上带到歉，我像全世界道歉，",
+   "speaker": "2"
+  },
+  {
+   "start": 79.384,
+   "end": 81.541,
+   "translation": "the ad was so good, filmed so well!",
+   "source": "广告词太～棒，太会拍了～啊～",
+   "speaker": "1"
+  },
+  {
+   "start": 81.541,
+   "end": 82.342,
+   "translation": "And everybody",
+   "source": "And everybody",
+   "speaker": "1"
+  },
+  {
+   "start": 82.342,
+   "end": 83.76,
+   "translation": "just chasing the light!",
+   "source": "是直接就追击光！",
+   "speaker": "2"
+  },
+  {
+   "start": 83.76,
+   "end": 86.78,
+   "translation": "I really saw it, must take you to see the lights!",
+   "source": "我真的看到上，一定要带你去看光！",
+   "speaker": "1"
+  },
+  {
+   "start": 86.78,
+   "end": 90.786,
+   "translation": "Because when we went to Iceland, the green wasn't obvious at all.",
+   "source": "因为我们去冰岛的时候，那个绿色是完全不明显的。",
+   "speaker": "1"
+  },
+  {
+   "start": 90.786,
+   "end": 98.86,
+   "translation": "So you can only catch it in photos, let me tell everyone it's a few optical illusions, I apologize, I apologize to the whole world,",
+   "source": "所以你只能拍照片拍了，我给大家讲是几光片局，我上到歉，我向全世界道歉，",
+   "speaker": "1"
+  },
+  {
+   "start": 98.86,
+   "end": 99.291,
+   "translation": "really!",
+   "source": "真的！",
+   "speaker": "1"
+  },
+  {
+   "start": 99.291,
+   "end": 105.023,
+   "translation": "It completely dances, you know? The light is totally all-day green, visible to the naked eye.",
+   "source": "它完全是跳蹍，你知道吗？那个光完全就是全天全部都是绿色，肉眼可见。",
+   "speaker": "1"
+  },
+  {
+   "start": 105.023,
+   "end": 106.379,
+   "translation": "But it's moving, look?",
+   "source": "但是这是在动，你看吧？",
+   "speaker": "2"
+  },
+  {
+   "start": 106.379,
+   "end": 107.304,
+   "translation": "Saw it, saw it.",
+   "source": "看到了，看到了。",
+   "speaker": "1"
+  },
+  {
+   "start": 107.304,
+   "end": 109.769,
+   "translation": "Anyway, everyone get rich, stay healthy~",
+   "source": "不过，咱们大家发大财，身体健康～",
+   "speaker": "1"
+  },
+  {
+   "start": 109.769,
+   "end": 115.809,
+   "translation": "This hunter, he is 8,000 yuan for the guide, over 100 per person, the cheapest place in the world.",
+   "source": "这位猎人，他是八千元钱祘布，人均一百多元，全世界最便宜的地方。",
+   "speaker": "1"
+  },
+  {
+   "start": 115.809,
+   "end": 120.0,
+   "translation": "How much did we spend here? 1,000 yuan, and it's 160 yuan exclusive.",
+   "source": "我们在这里丰受多少钱？1000元钱，而且他160元钱专属的。",
+   "speaker": "2"
+  },
+  {
+   "start": 120.0,
+   "end": 124.9,
+   "translation": "One car is yours for just the four of you. You can stay as long as you want, even until 4 AM.",
+   "source": "一輛車是你的，直達拿拿就你們四個人，你們可以看多久看到凌晨四點都可以。",
+   "speaker": "1"
+  },
+  {
+   "start": 124.9,
+   "end": 129.6,
+   "translation": "Do you know how we found it? Directly on Xiaohongshu! It's truly a great invention of modern humanity!",
+   "source": "你知道我們是怎麼找的嗎？直接小紅書，小紅書真的是當代人類的偉大發明！",
+   "speaker": "1"
+  },
+  {
+   "start": 129.6,
+   "end": 131.75,
+   "translation": "Check market prices to avoid getting scammed.",
+   "source": "可以看市場價，避免被坑。",
+   "speaker": "2"
+  },
+  {
+   "start": 131.75,
+   "end": 138.15,
+   "translation": "Search Xiaohongshu for hotel tips near Senja. Open it and its AI feature organizes everything for you.",
+   "source": "你在小紅書搜尋那個米拉達拉旁，最新的小紅書密碼是多少，它點開來它有一個那種點點的那種AI，它就可以幫你梳理好耶。",
+   "speaker": "1"
+  },
+  {
+   "start": 139.45,
+   "end": 146.5,
+   "translation": "Then we headed to the hotel. Why do I recommend Senja, Norway to everyone? Arctic hotels are insanely expensive.",
+   "source": "然後我們當天睡完大包房就直接回酒店了嘛。我為什麼要向全世界安利挪威塞尼亞島？因為去過北極圈的人都知道那個酒店貴到爆炸。",
+   "speaker": "1"
+  },
+  {
+   "start": 146.5,
+   "end": 153.2,
+   "translation": "Senja Island only had three 4-star hotels then. We booked the cheapest one for just over 400 yuan a night—unbelievable!",
+   "source": "整個挪威塞尼亞島當時就只有三家四星級酒店，我們訂了其中一家最便宜的，一個晚上400多塊錢，你敢信嗎？",
+   "speaker": "1"
+  },
+  {
+   "start": 153.2,
+   "end": 157.0,
+   "translation": "Hey, we've arrived. It's quite small.",
+   "source": "誒，我們現在到了，還蠻小的。",
+   "speaker": "2"
+  },
+  {
+   "start": 157.0,
+   "end": 159.5,
+   "translation": "Look, the bathroom is surprisingly clean.",
+   "source": "你看，廁所，哇，挺乾淨的耶。",
+   "speaker": "2"
+  },
+  {
+   "start": 159.5,
+   "end": 163.7,
+   "translation": "Unthinkable in the Arctic Circle—only 400 a night in Norway.",
+   "source": "真的，天啊！在北極圈都不敢想，在挪威400一晚。",
+   "speaker": "1"
+  },
+  {
+   "start": 163.7,
+   "end": 168.5,
+   "translation": "OK everybody, on day two we went to Senja Island! Senja Island! Baby, ow!",
+   "source": "OK, everybody, 第二天我們就去塞尼亞島，塞尼亞島！Baby, ow!",
+   "speaker": "1"
+  },
+  {
+   "start": 174.9,
+   "end": 180.6,
+   "translation": "Another car for 13,000 yen, averaging 250 yuan per person for four people.",
+   "source": "依然是一輛車啊，13,000日元，然後平均下來一個人250塊錢，也是四個人的。",
+   "speaker": "1"
+  },
+  {
+   "start": 180.6,
+   "end": 184.2,
+   "translation": "It was so worth it. It was almost polar night when we went.",
+   "source": "哎，我真的覺得那個也是非常值得的。當時我們去的時候不是快極夜了嗎？",
+   "speaker": "1"
+  },
+  {
+   "start": 184.2,
+   "end": 189.5,
+   "translation": "The sun only appeared 2-3 hours a day, hanging low in the sky. We passed a wind farm.",
+   "source": "所以它太陽一天只出現兩三個小時，它永遠都懸在那個半空中，我們就有路過一個風車群。",
+   "speaker": "1"
+  },
+  {
+   "start": 189.5,
+   "end": 194.3,
+   "translation": "The windmills at sunset felt like the edge of the universe.",
+   "source": "那個風車群跟那個日落的感覺特別像宇宙的盡頭。",
+   "speaker": "1"
+  },
+  {
+   "start": 194.3,
+   "end": 198.5,
+   "translation": "And it's really close to Norway, just a 1-2 hour drive away.",
+   "source": "而且它那邊離挪威特別近，就一兩個小時就可以看到了。",
+   "speaker": "1"
+  },
+  {
+   "start": 198.5,
+   "end": 204.7,
+   "translation": "You see cute wooden cabins with snow mountains and abandoned boats behind—so picturesque!",
+   "source": "你就可以看到挪威同款的小木屋，然後後面是那種雪山，還有很多廢棄的那種船，就覺得那個地方也是特別出片特別好看你知道。",
+   "speaker": "1"
+  },
+  {
+   "start": 204.7,
+   "end": 210.4,
+   "translation": "Then he took us to a free spot where you can see Bergen!",
+   "source": "就帶我們去另外一個地方，那個地方是免費的，那個地方可以看到卑爾根！",
+   "speaker": "1"
+  },
+  {
+   "start": 210.4,
+   "end": 213.3,
+   "translation": "And a whale skeleton! Plus a frozen throne!",
+   "source": "還有那個鯨魚的骨架！還有那個冰封的王座！",
+   "speaker": "1"
+  },
+  {
+   "start": 213.3,
+   "end": 219.4,
+   "translation": "And the highlight: the world's most lonely church! Woo! Oh my god!",
+   "source": "重點就是世界上最孤獨的教堂！Woo! Oh my god!",
+   "speaker": "1"
+  },
+  {
+   "start": 219.4,
+   "end": 223.0,
+   "translation": "They even saw an Arctic fox on the way back! So lucky.",
+   "source": "當時回來還說有遇到北極狐耶！真的很幸運。",
+   "speaker": "1"
+  },
+  {
+   "start": 223.0,
+   "end": 227.3,
+   "translation": "You must visit the reindeer park—feed reindeer for just a dozen yuan.",
+   "source": "而且你們一定要去那個馴鹿園，十幾塊錢你們就可以去餵那個馴鹿。",
+   "speaker": "1"
+  },
+  {
+   "start": 227.3,
+   "end": 231.5,
+   "translation": "There are also Alaskans and dog sledding, super cute!",
+   "source": "還有很多那種就是阿拉斯加，還有那個狗狗拉雪橇，特別可愛！",
+   "speaker": "1"
+  },
+  {
+   "start": 231.5,
+   "end": 236.5,
+   "translation": "Hi! Don't bite me!",
+   "source": "Hi! 別咬我啊！",
+   "speaker": "2"
+  },
+  {
+   "start": 236.5,
+   "end": 240.0,
+   "translation": "On our last day, we arrived at the largest spot in the Arctic Circle...",
+   "source": "我們最後一天就到達了這個北極圈最大...",
+   "speaker": "1"
+  },
+  {
+   "start": 240.0,
+   "end": 243.8,
+   "translation": "First, the two main city tours in Murmansk aren't even in the Arctic Circle!",
+   "source": "首先，摩尔曼斯克市区游两大都不在北极圈哦！",
+   "speaker": "1"
+  },
+  {
+   "start": 246.8,
+   "end": 252.8,
+   "translation": "The ice-free port from geography textbooks is right here! And guess what?",
+   "source": "地理课本里的不冻港就在这里！而且你知道吗？",
+   "speaker": "1"
+  },
+  {
+   "start": 254.2,
+   "end": 264.0,
+   "translation": "Rumor has it online that king crab is super cheap here. For locals, it's 3,000 rubles/kg live, but they catch it themselves.",
+   "source": "网上就一直在流传说那个帝王蟹非常便宜。当地人的确便宜，3000卢布一公斤，而且是活的。但是他们好像是那种自己去捕捞的...",
+   "speaker": "1"
+  },
+  {
+   "start": 264.1,
+   "end": 267.7,
+   "translation": "Later, locals recommended a market to us, which was a bit pricier.",
+   "source": "后来就被当地人推荐去那个市场，稍微贵了一点...",
+   "speaker": "1"
+  },
+  {
+   "start": 267.8,
+   "end": 269.8,
+   "translation": "That converts to around 1,000 RMB.",
+   "source": "换算成人民币是1000块左右。",
+   "speaker": "2"
+  },
+  {
+   "start": 270.0,
+   "end": 274.3,
+   "translation": "That's 200 yuan per 500g. I'm poor and never bought king crab, so I don't know domestic prices.",
+   "source": "合200块一斤，我没买过帝王蟹，我是穷人，我不知道这个价格在国内怎么样。",
+   "speaker": "1"
+  },
+  {
+   "start": 274.5,
+   "end": 282.5,
+   "translation": "But it's huge, so it's a bargain! For 250 yuan, I ate king crab for the first time, and the sea urchins there are very cheap.",
+   "source": "但是这个很拼的，所以还是蛮划算的。就是250块钱我真的人生第一次吃到帝王蟹，而且那边有卖海胆，那个海胆是很便宜。",
+   "speaker": "1"
+  },
+  {
+   "start": 283.0,
+   "end": 285.6,
+   "translation": "Then the next morning, guess what? It snowed!",
+   "source": "然后第二天早上起来你知道吗？下雪啦！",
+   "speaker": "1"
+  },
+  {
+   "start": 286.0,
+   "end": 288.0,
+   "translation": "It felt like a festival! As southerners, we were thrilled!",
+   "source": "过节了！南方人整个就嗨啦！",
+   "speaker": "1"
+  },
+  {
+   "start": 288.3,
+   "end": 295.5,
+   "translation": "Next to our hotel was a free park—great for taking epic winter photos!",
+   "source": "我们酒店旁边就有一个免费的公园，特别好拍！不仅是上面，拍各种那种冬日大片！",
+   "speaker": "1"
+  },
+  {
+   "start": 295.7,
+   "end": 300.0,
+   "translation": "Also, near the city center's main square, there's the northernmost McDonald's.",
+   "source": "而且主要是他们市区好像是最大的那个广场的一栋楼，那边有那个最北的麦当劳。",
+   "speaker": "1"
+  },
+  {
+   "start": 300.1,
+   "end": 303.0,
+   "translation": "Though now it's a local replacement after they pulled out.",
+   "source": "虽然说好像现在是那个盗版的啦，因为被撤了之后。",
+   "speaker": "1"
+  },
+  {
+   "start": 303.2,
+   "end": 307.4,
+   "translation": "The northernmost train station is gorgeous! Even under renovation, it looks great in photos.",
+   "source": "最北火车站真的很漂亮！他哪怕在装修，我都可以拍出来他是很好看的那个样子。",
+   "speaker": "1"
+  },
+  {
+   "start": 307.5,
+   "end": 315.5,
+   "translation": "Crossing the overpass with a wishing train brought us to today's highlight: the Arctic Circle landmark!",
+   "source": "我们就可以一路穿过他那个天桥，他居然有那种许愿列车，就到了今天咱们的重点，就是那个北极圈的地标！",
+   "speaker": "1"
+  },
+  {
+   "start": 315.6,
+   "end": 320.5,
+   "translation": "This landmark marks your entry into the Arctic Circle! And it's super close to the ice-free port.",
+   "source": "那个地标代表着你人生真的踏进了北极圈！而且它离那个不冻港特别近。",
+   "speaker": "1"
+  },
+  {
+   "start": 321.0,
+   "end": 330.0,
+   "translation": "We reached the port around 2 PM under a purple-blue sky, right next to the world's first nuclear icebreaker, the Lenin!",
+   "source": "我们当时到不冻港刚好是那种两点多钟，有那种天空这种蓝紫色的，旁边就是世界第一艘核动力破冰船——列宁号！",
+   "speaker": "1"
+  },
+  {
+   "start": 330.5,
+   "end": 340.0,
+   "translation": "There are lots of spots with Murmansk signs and Christmas trees to photograph. It's my top recommendation in town—iconic and photogenic!",
+   "source": "那边还有很多那种摩尔曼斯克那个字的地方可以拍，还有很多圣诞树可以拍。那个地方我觉得是整个市区我最推荐的，非常得出片，而且又很有精髓。",
+   "speaker": "1"
+  },
+  {
+   "start": 341.0,
+   "end": 345.0,
+   "translation": "In summer, you can go whale watching, and if there's ice, try ice floating.",
+   "source": "夏天的画，还可以去追鲸鱼，有冰的话，可以玩冰浮。",
+   "speaker": "2"
+  },
+  {
+   "start": 345.5,
+   "end": 359.5,
+   "translation": "Alright buddy! Let me summarize if this 6,000 RMB was well spent! Flights were ~4,500, hotel was 400 total split between two, day tour was 250, tip 100, and the remaining 600 was for meals! That's all, buddy!",
+   "source": "好啦，buddy！最后给大家总结一下这6000块有没有白花！机票大概是4500左右，然后我们当时住两万的，所以我们住宿花了400块钱两个人AA的。然后250块钱一日游，100块钱小猎人，剩下600块钱咱们就去吃饭！好啦，buddy！",
+   "speaker": "1"
+  },
+  {
+   "start": 360.0,
+   "end": 362.4,
+   "translation": "I knew everyone really wanted to see St. Peter's Morse code.",
+   "source": "就知道大家都很多想看聖彼得的摩斯密碼",
+   "speaker": "1"
+  },
+  {
+   "start": 362.4,
+   "end": 363.6,
+   "translation": "This is testing Lao Sen!",
+   "source": "這考老森啊",
+   "speaker": "1"
+  },
+  {
+   "start": 363.6,
+   "end": 364.5,
+   "translation": "And the sponsors!",
+   "source": "還有廣告商",
+   "speaker": "1"
+  },
+  {
+   "start": 364.5,
+   "end": 365.7,
+   "translation": "Where are you? Come out!",
+   "source": "在哪裡？給我出來！",
+   "speaker": "2"
+  },
+  {
+   "start": 365.7,
+   "end": 367.4,
+   "translation": "Sponsors, get out here! Where are you?",
+   "source": "廣告商，給我出來！哪裡？",
+   "speaker": "2"
+  }
+ ],
+ "sync_mode": "cue_timestamps",
+ "voice_speed": 1.2,
+ "tts_batches": [
+  {
+   "start": 0.0,
+   "end": 2.342,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 0.0,
+   "placed_end": 1.26,
+   "speed": 1.2
+  },
+  {
+   "start": 2.342,
+   "end": 4.253,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 2.34,
+   "placed_end": 3.65,
+   "speed": 1.2
+  },
+  {
+   "start": 4.253,
+   "end": 5.3,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 4.25,
+   "placed_end": 5.16,
+   "speed": 1.2
+  },
+  {
+   "start": 5.3,
+   "end": 7.026,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 5.3,
+   "placed_end": 6.36,
+   "speed": 1.2
+  },
+  {
+   "start": 7.026,
+   "end": 8.875,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 7.03,
+   "placed_end": 8.21,
+   "speed": 1.2
+  },
+  {
+   "start": 8.875,
+   "end": 10.909,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 8.88,
+   "placed_end": 10.34,
+   "speed": 1.2
+  },
+  {
+   "start": 10.909,
+   "end": 12.758,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 10.91,
+   "placed_end": 12.12,
+   "speed": 1.2
+  },
+  {
+   "start": 12.758,
+   "end": 14.052,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 12.76,
+   "placed_end": 14.0,
+   "speed": 1.2
+  },
+  {
+   "start": 14.052,
+   "end": 14.607,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 14.05,
+   "placed_end": 14.57,
+   "speed": 1.245
+  },
+  {
+   "start": 14.607,
+   "end": 19.291,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 14.61,
+   "placed_end": 18.33,
+   "speed": 1.2
+  },
+  {
+   "start": 19.291,
+   "end": 20.647,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 19.29,
+   "placed_end": 19.99,
+   "speed": 1.2
+  },
+  {
+   "start": 20.647,
+   "end": 25.948,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 20.65,
+   "placed_end": 25.5,
+   "speed": 1.2
+  },
+  {
+   "start": 25.948,
+   "end": 29.522,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 25.95,
+   "placed_end": 28.48,
+   "speed": 1.2
+  },
+  {
+   "start": 29.522,
+   "end": 31.371,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 29.52,
+   "placed_end": 30.97,
+   "speed": 1.2
+  },
+  {
+   "start": 31.371,
+   "end": 39.014,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 31.37,
+   "placed_end": 38.22,
+   "speed": 1.2
+  },
+  {
+   "start": 39.014,
+   "end": 44.561,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 39.01,
+   "placed_end": 43.92,
+   "speed": 1.2
+  },
+  {
+   "start": 44.561,
+   "end": 46.841,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 44.56,
+   "placed_end": 46.43,
+   "speed": 1.2
+  },
+  {
+   "start": 46.841,
+   "end": 50.539,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 46.84,
+   "placed_end": 49.98,
+   "speed": 1.2
+  },
+  {
+   "start": 50.539,
+   "end": 53.498,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 50.54,
+   "placed_end": 52.88,
+   "speed": 1.2
+  },
+  {
+   "start": 53.498,
+   "end": 57.196,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 53.5,
+   "placed_end": 56.64,
+   "speed": 1.2
+  },
+  {
+   "start": 57.196,
+   "end": 58.983,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 57.2,
+   "placed_end": 58.69,
+   "speed": 1.2
+  },
+  {
+   "start": 58.983,
+   "end": 61.941,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 58.98,
+   "placed_end": 61.15,
+   "speed": 1.2
+  },
+  {
+   "start": 61.941,
+   "end": 64.961,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 61.94,
+   "placed_end": 64.17,
+   "speed": 1.2
+  },
+  {
+   "start": 64.961,
+   "end": 65.261,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 64.96,
+   "placed_end": 65.23,
+   "speed": 1.837
+  },
+  {
+   "start": 65.261,
+   "end": 65.701,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 65.26,
+   "placed_end": 65.66,
+   "speed": 1.476
+  },
+  {
+   "start": 65.701,
+   "end": 66.81,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 65.7,
+   "placed_end": 66.33,
+   "speed": 1.2
+  },
+  {
+   "start": 66.81,
+   "end": 68.536,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 66.81,
+   "placed_end": 68.14,
+   "speed": 1.2
+  },
+  {
+   "start": 68.536,
+   "end": 79.384,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 68.54,
+   "placed_end": 77.48,
+   "speed": 1.2
+  },
+  {
+   "start": 79.384,
+   "end": 81.541,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 79.38,
+   "placed_end": 80.96,
+   "speed": 1.2
+  },
+  {
+   "start": 81.541,
+   "end": 82.342,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 81.54,
+   "placed_end": 82.14,
+   "speed": 1.2
+  },
+  {
+   "start": 82.342,
+   "end": 83.76,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 82.34,
+   "placed_end": 83.21,
+   "speed": 1.2
+  },
+  {
+   "start": 83.76,
+   "end": 86.78,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 83.76,
+   "placed_end": 85.8,
+   "speed": 1.2
+  },
+  {
+   "start": 86.78,
+   "end": 90.786,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 86.78,
+   "placed_end": 89.37,
+   "speed": 1.2
+  },
+  {
+   "start": 90.786,
+   "end": 98.86,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 90.79,
+   "placed_end": 96.68,
+   "speed": 1.2
+  },
+  {
+   "start": 98.86,
+   "end": 99.291,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 98.86,
+   "placed_end": 99.25,
+   "speed": 1.2
+  },
+  {
+   "start": 99.291,
+   "end": 105.023,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 99.29,
+   "placed_end": 103.85,
+   "speed": 1.2
+  },
+  {
+   "start": 105.023,
+   "end": 106.379,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 105.02,
+   "placed_end": 105.96,
+   "speed": 1.2
+  },
+  {
+   "start": 106.379,
+   "end": 107.304,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 106.38,
+   "placed_end": 107.13,
+   "speed": 1.2
+  },
+  {
+   "start": 107.304,
+   "end": 109.769,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 107.3,
+   "placed_end": 109.44,
+   "speed": 1.2
+  },
+  {
+   "start": 109.769,
+   "end": 115.809,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 109.77,
+   "placed_end": 114.79,
+   "speed": 1.2
+  },
+  {
+   "start": 115.809,
+   "end": 120.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 115.81,
+   "placed_end": 119.96,
+   "speed": 1.341
+  },
+  {
+   "start": 120.0,
+   "end": 124.9,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 120.0,
+   "placed_end": 124.6,
+   "speed": 1.2
+  },
+  {
+   "start": 124.9,
+   "end": 129.6,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 124.9,
+   "placed_end": 129.57,
+   "speed": 1.217
+  },
+  {
+   "start": 129.6,
+   "end": 131.75,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 129.6,
+   "placed_end": 131.72,
+   "speed": 1.208
+  },
+  {
+   "start": 131.75,
+   "end": 138.15,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 131.75,
+   "placed_end": 136.89,
+   "speed": 1.2
+  },
+  {
+   "start": 139.45,
+   "end": 146.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 139.45,
+   "placed_end": 145.13,
+   "speed": 1.2
+  },
+  {
+   "start": 146.5,
+   "end": 153.2,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 146.5,
+   "placed_end": 152.48,
+   "speed": 1.2
+  },
+  {
+   "start": 153.2,
+   "end": 157.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 153.2,
+   "placed_end": 155.31,
+   "speed": 1.2
+  },
+  {
+   "start": 157.0,
+   "end": 159.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 157.0,
+   "placed_end": 159.19,
+   "speed": 1.2
+  },
+  {
+   "start": 159.5,
+   "end": 163.7,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 159.5,
+   "placed_end": 162.43,
+   "speed": 1.2
+  },
+  {
+   "start": 163.7,
+   "end": 168.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 163.7,
+   "placed_end": 168.1,
+   "speed": 1.2
+  },
+  {
+   "start": 174.9,
+   "end": 180.6,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 174.9,
+   "placed_end": 179.48,
+   "speed": 1.2
+  },
+  {
+   "start": 180.6,
+   "end": 184.2,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 180.6,
+   "placed_end": 183.22,
+   "speed": 1.2
+  },
+  {
+   "start": 184.2,
+   "end": 189.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 184.2,
+   "placed_end": 188.45,
+   "speed": 1.2
+  },
+  {
+   "start": 189.5,
+   "end": 194.3,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 189.5,
+   "placed_end": 191.83,
+   "speed": 1.2
+  },
+  {
+   "start": 194.3,
+   "end": 198.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 194.3,
+   "placed_end": 197.0,
+   "speed": 1.2
+  },
+  {
+   "start": 198.5,
+   "end": 204.7,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 198.5,
+   "placed_end": 202.64,
+   "speed": 1.2
+  },
+  {
+   "start": 204.7,
+   "end": 210.4,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 204.7,
+   "placed_end": 206.64,
+   "speed": 1.2
+  },
+  {
+   "start": 210.4,
+   "end": 213.3,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 210.4,
+   "placed_end": 212.41,
+   "speed": 1.2
+  },
+  {
+   "start": 213.3,
+   "end": 219.4,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 213.3,
+   "placed_end": 217.05,
+   "speed": 1.2
+  },
+  {
+   "start": 219.4,
+   "end": 223.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 219.4,
+   "placed_end": 222.07,
+   "speed": 1.2
+  },
+  {
+   "start": 223.0,
+   "end": 227.3,
+   "speaker": "1",
+   "provider": null,
+   "voiced": false,
+   "placed_start": null,
+   "placed_end": null,
+   "speed": null
+  },
+  {
+   "start": 227.3,
+   "end": 231.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 227.3,
+   "placed_end": 229.46,
+   "speed": 1.2
+  },
+  {
+   "start": 231.5,
+   "end": 236.5,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 231.5,
+   "placed_end": 232.84,
+   "speed": 1.2
+  },
+  {
+   "start": 236.5,
+   "end": 240.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 236.5,
+   "placed_end": 239.45,
+   "speed": 1.2
+  },
+  {
+   "start": 240.0,
+   "end": 243.8,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 240.0,
+   "placed_end": 243.36,
+   "speed": 1.2
+  },
+  {
+   "start": 246.8,
+   "end": 252.8,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 246.8,
+   "placed_end": 250.09,
+   "speed": 1.2
+  },
+  {
+   "start": 254.2,
+   "end": 264.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 254.2,
+   "placed_end": 261.08,
+   "speed": 1.2
+  },
+  {
+   "start": 264.1,
+   "end": 267.7,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 264.1,
+   "placed_end": 267.35,
+   "speed": 1.2
+  },
+  {
+   "start": 267.8,
+   "end": 269.8,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 267.8,
+   "placed_end": 269.93,
+   "speed": 1.2
+  },
+  {
+   "start": 270.0,
+   "end": 274.3,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 270.0,
+   "placed_end": 274.46,
+   "speed": 1.431
+  },
+  {
+   "start": 274.5,
+   "end": 282.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 274.5,
+   "placed_end": 281.18,
+   "speed": 1.2
+  },
+  {
+   "start": 283.0,
+   "end": 285.6,
+   "speaker": "1",
+   "provider": null,
+   "voiced": false,
+   "placed_start": null,
+   "placed_end": null,
+   "speed": null
+  },
+  {
+   "start": 286.0,
+   "end": 288.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 286.0,
+   "placed_end": 288.26,
+   "speed": 1.387
+  },
+  {
+   "start": 288.3,
+   "end": 295.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 288.3,
+   "placed_end": 291.67,
+   "speed": 1.2
+  },
+  {
+   "start": 295.7,
+   "end": 300.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 295.7,
+   "placed_end": 299.3,
+   "speed": 1.2
+  },
+  {
+   "start": 300.1,
+   "end": 303.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 300.1,
+   "placed_end": 302.16,
+   "speed": 1.2
+  },
+  {
+   "start": 303.2,
+   "end": 307.4,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 303.2,
+   "placed_end": 307.42,
+   "speed": 1.2
+  },
+  {
+   "start": 307.5,
+   "end": 315.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 307.5,
+   "placed_end": 311.86,
+   "speed": 1.2
+  },
+  {
+   "start": 315.6,
+   "end": 320.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 315.6,
+   "placed_end": 319.76,
+   "speed": 1.2
+  },
+  {
+   "start": 321.0,
+   "end": 330.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 321.0,
+   "placed_end": 326.74,
+   "speed": 1.2
+  },
+  {
+   "start": 330.5,
+   "end": 340.0,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 330.5,
+   "placed_end": 336.74,
+   "speed": 1.2
+  },
+  {
+   "start": 341.0,
+   "end": 345.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 341.0,
+   "placed_end": 344.77,
+   "speed": 1.2
+  },
+  {
+   "start": 345.5,
+   "end": 359.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 345.5,
+   "placed_end": 358.87,
+   "speed": 1.2
+  },
+  {
+   "start": 360.0,
+   "end": 362.4,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 360.0,
+   "placed_end": 362.36,
+   "speed": 1.223
+  },
+  {
+   "start": 362.4,
+   "end": 363.6,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 362.4,
+   "placed_end": 363.41,
+   "speed": 1.2
+  },
+  {
+   "start": 363.6,
+   "end": 364.5,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 363.6,
+   "placed_end": 364.36,
+   "speed": 1.2
+  },
+  {
+   "start": 364.5,
+   "end": 365.7,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 364.5,
+   "placed_end": 365.66,
+   "speed": 1.294
+  },
+  {
+   "start": 365.7,
+   "end": 367.4,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 365.7,
+   "placed_end": 367.79,
+   "speed": 1.244
+  }
+ ]
+}
