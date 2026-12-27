@@ -466,7 +466,8 @@ jobs:
         env:
           TITLE: ${{ inputs.title }}
           RELEASE_URL: https://github.com/${{ github.repository }}/releases/tag/translate-${{ inputs.tag }}
+          REVIEW_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/review.html
         run: |
           curl -sS -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             -H 'Content-Type: application/json' \
-            -d "$(python -c 'import json,os; print(json.dumps({"chat_id":os.environ["TG_CHAT"],"text":"🌐 Translated: "+os.environ["TITLE"]+"\n"+os.environ["RELEASE_URL"],"disable_web_page_preview":True}))')"
+            -d "$(python -c 'import json,os; print(json.dumps({"chat_id":os.environ["TG_CHAT"],"text":"🌐 Translated: "+os.environ["TITLE"]+"\n"+os.environ["RELEASE_URL"]+"\n✏️ Fix speakers / lines: "+os.environ.get("REVIEW_URL",""),"disable_web_page_preview":True}))')"

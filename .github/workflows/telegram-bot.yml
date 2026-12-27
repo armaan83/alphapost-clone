@@ -1,0 +1,43 @@
+name: Telegram dub bot
+
+# Free, cloud-only inbound bot for @Alphpost_bot.
+# Long-polls Telegram for a few minutes every 5 minutes and dispatches
+# translate-video.yml when the owner sends a video URL or a corrected JSON.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      loop_seconds:
+        description: 'How long this manual run should poll Telegram'
+        required: false
+        default: '20'
+        type: string
+
+permissions:
+  contents: write   # save telegram-bot-state.json, reviews/*.json
+  actions: write    # dispatch translate-video.yml
+
+concurrency:
+  group: telegram-dub-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BOT_RUN_SECONDS: ${{ github.event_name == 'schedule' && '210' || inputs.loop_seconds }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Poll Telegram and dispatch dubs
+        run: python telegram_bot.py
