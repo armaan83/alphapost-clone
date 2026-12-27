@@ -5,7 +5,8 @@ name: Telegram dub bot
 # translate-video.yml when the owner sends a video URL or a corrected JSON.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # Every 5 minutes, offset from :00 to avoid GitHub's top-of-hour cron load.
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   workflow_dispatch:
     inputs:
       loop_seconds:
