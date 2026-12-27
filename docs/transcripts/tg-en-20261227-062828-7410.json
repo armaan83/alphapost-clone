@@ -1,0 +1,213 @@
+{
+ "video_url": "https://drive.google.com/file/d/1tfsD7rFTmPGJD2csvoWhVWiq3F9r6uWu/view?usp=sharing",
+ "target_language": "English",
+ "target_code": "en",
+ "source_language": "auto",
+ "mode": "dub",
+ "duration": 157.966667,
+ "detect_speakers": true,
+ "speaker_count": 2,
+ "voices": {
+  "1": {
+   "provider": null,
+   "voice": "en-US-AndrewNeural"
+  },
+  "2": {
+   "provider": null,
+   "voice": "en-US-AvaNeural"
+  }
+ },
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 29.474,
+   "translation": "It is snowing.",
+   "source": "哒 哒 哒 下雪了。",
+   "speaker": "1"
+  },
+  {
+   "start": 29.474,
+   "end": 84.211,
+   "translation": "Today we're packing beans.",
+   "source": "今天我们来装豆子。",
+   "speaker": "1"
+  },
+  {
+   "start": 84.211,
+   "end": 120.0,
+   "translation": "Yes, this is dry.",
+   "source": "对，这是干的。",
+   "speaker": "2"
+  },
+  {
+   "start": 120.54,
+   "end": 122.54,
+   "translation": "I'm heading back to the hotel with these.",
+   "source": "我和这些东西回酒店。",
+   "speaker": "1"
+  },
+  {
+   "start": 128.04,
+   "end": 132.54,
+   "translation": "Just one month after breaking up, wearing this and hugging a big model.",
+   "source": "才分手一个月咖,就穿成这样,抱上大款了。",
+   "speaker": "2"
+  },
+  {
+   "start": 133.54,
+   "end": 135.34,
+   "translation": "Never expected diamond rings, once split up...",
+   "source": "想不到是穿钻戒指,一分手就...",
+   "speaker": "2"
+  },
+  {
+   "start": 139.34,
+   "end": 140.34,
+   "translation": "Look at my results.",
+   "source": "看看我的成果吧。",
+   "speaker": "1"
+  },
+  {
+   "start": 141.04,
+   "end": 143.94,
+   "translation": "Isn't it gorgeous? My parents won't let me be with Chenchen anymore.",
+   "source": "是不是特别美哦,我爸妈不让我再和晨晨在一起了。",
+   "speaker": "1"
+  },
+  {
+   "start": 144.94,
+   "end": 146.64,
+   "translation": "This is so annoying, playing hard to get.",
+   "source": "这个时候好恶心,开始联绕了。",
+   "speaker": "1"
+  },
+  {
+   "start": 148.04,
+   "end": 149.84,
+   "translation": "Then looks like passing the baton, let's tap it.",
+   "source": "然后好像要交到,那交棒打一下吧。",
+   "speaker": "2"
+  },
+  {
+   "start": 156.3,
+   "end": 157.6,
+   "translation": "Tired of moving, walking a few steps.",
+   "source": "一动就累,走几步。",
+   "speaker": "2"
+  }
+ ],
+ "sync_mode": "cue_timestamps",
+ "voice_speed": 1.2,
+ "tts_batches": [
+  {
+   "start": 0.0,
+   "end": 29.474,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 0.0,
+   "placed_end": 0.55,
+   "speed": 1.2
+  },
+  {
+   "start": 29.474,
+   "end": 84.211,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 29.47,
+   "placed_end": 30.6,
+   "speed": 1.2
+  },
+  {
+   "start": 84.211,
+   "end": 120.0,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 84.21,
+   "placed_end": 85.46,
+   "speed": 1.2
+  },
+  {
+   "start": 120.54,
+   "end": 122.54,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 120.54,
+   "placed_end": 122.0,
+   "speed": 1.2
+  },
+  {
+   "start": 128.04,
+   "end": 132.54,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 128.04,
+   "placed_end": 131.38,
+   "speed": 1.2
+  },
+  {
+   "start": 133.54,
+   "end": 135.34,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 133.54,
+   "placed_end": 135.71,
+   "speed": 1.2
+  },
+  {
+   "start": 139.34,
+   "end": 140.34,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 139.34,
+   "placed_end": 140.16,
+   "speed": 1.2
+  },
+  {
+   "start": 141.04,
+   "end": 143.94,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 141.04,
+   "placed_end": 143.89,
+   "speed": 1.2
+  },
+  {
+   "start": 144.94,
+   "end": 146.64,
+   "speaker": "1",
+   "provider": "edge:en-US-AndrewNeural",
+   "voiced": true,
+   "placed_start": 144.94,
+   "placed_end": 146.76,
+   "speed": 1.2
+  },
+  {
+   "start": 148.04,
+   "end": 149.84,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 148.04,
+   "placed_end": 150.2,
+   "speed": 1.2
+  },
+  {
+   "start": 156.3,
+   "end": 157.6,
+   "speaker": "2",
+   "provider": "edge:en-US-AvaNeural",
+   "voiced": true,
+   "placed_start": 156.3,
+   "placed_end": 157.93,
+   "speed": 1.476
+  }
+ ]
+}
