@@ -222,6 +222,7 @@ def download(url, path):
         shutil.copyfile(url, path)
         log(f'copied local source -> {os.path.basename(path)} ({os.path.getsize(path)} bytes)')
         return
+    is_drive = 'drive.google.com' in url or 'docs.google.com' in url
     url = drive_direct_url(url)
     req = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0 (AlphaPostTranslate)',
@@ -230,21 +231,34 @@ def download(url, path):
     tmp = path + '.part'
     with urllib.request.urlopen(req, timeout=600) as resp, open(tmp, 'wb') as f:
         ctype = (resp.headers.get('Content-Type') or '').lower()
+        final_url = (resp.geturl() or '').lower()
         total = 0
+        checked = False
         while True:
             buf = resp.read(1024 * 1024)
             if not buf:
                 break
+            if not checked:
+                checked = True
+                head = buf[:512].lower()
+                if 'text/html' in ctype or b'<html' in head or b'<!doctype' in head:
+                    f.close()
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
+                    if is_drive or 'accounts.google.com' in final_url:
+                        raise SystemExit(
+                            'Google Drive returned a sign-in page instead of the video. '
+                            'The file is not shared publicly. In Google Drive open Share -> '
+                            'General access -> Anyone with the link (Viewer), then resend the link.')
+                    raise SystemExit(
+                        'Download returned a web page, not a video. '
+                        'Use a public direct video link (Google Drive: Anyone with the link).')
             total += len(buf)
             if total > 4 * 1024 * 1024 * 1024:
                 raise SystemExit('source video is larger than 4 GB')
             f.write(buf)
-    if total < 100_000 and os.path.exists(tmp):
-        head = open(tmp, 'rb').read(200).lower()
-        if b'<html' in head or b'<!doctype' in head:
-            os.remove(tmp)
-            raise SystemExit('Download returned an HTML page, not a video. '
-                             'Make the video link public / direct (Google Drive: Anyone with the link).')
     os.replace(tmp, path)
     log(f'downloaded source video ({total} bytes, content-type {ctype or "unknown"})')
 
