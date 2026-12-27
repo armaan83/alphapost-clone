@@ -175,21 +175,34 @@
     </div>
 
     <div class="card">
-      <h2>3 · Publish &amp; re-dub from this page (optional, one click)</h2>
-      <div class="grid2">
-        <label class="field" style="min-width:280px">GitHub token (classic <code>repo</code> or fine-grained Contents read/write + Actions read/write)
-          <input id="token" type="password" placeholder="ghp_… (stored only in this browser if you tick Remember)" autocomplete="off">
-        </label>
-        <label class="field" style="justify-content:center">
-          <span class="note"><label><input type="checkbox" id="remember"> remember token in this browser (localStorage)</label></span>
-        </label>
-      </div>
+      <h2>3 · Re-dub automatically via @Alphpost_bot (no GitHub token needed)</h2>
       <div class="row" style="margin-top:10px">
-        <button id="btn-publish" class="primary">🚀 Publish corrections &amp; start re-dub</button>
-        <span id="publish-status" class="status"></span>
+        <button id="btn-bot" class="primary">🤖 Download JSON + copy caption for @Alphpost_bot</button>
+        <button id="btn-open-bot" type="button">Open @Alphpost_bot on Telegram</button>
+        <span id="bot-status" class="status"></span>
       </div>
-      <div id="success-box" class="hidden"></div>
-      <div class="note" style="margin-top:8px">This saves the corrected JSON to <code>reviews/</code> in the repo and starts <b>Translate video</b> with <code>transcript_url</code>, so Gemini transcription/translation is skipped and only TTS + mux run. No token? Just click <b>Download corrected JSON</b>, upload it to any public URL (or repo), and run the workflow with that <code>transcript_url</code>.</div>
+      <div class="note" style="margin-top:8px">
+        1. Click the green button — it downloads the corrected JSON and copies a caption like <code>/publish &lt;video_url&gt; tag=…</code>.<br>
+        2. Send the downloaded <code>.json</code> file to <b>@Alphpost_bot</b> with that caption (paste it).<br>
+        The bot saves the file to <code>reviews/</code> and starts the re-dub automatically. Gemini transcription/translation is skipped; it uses your corrected speakers and lines.
+      </div>
+      <details style="margin-top:12px">
+        <summary class="note" style="cursor:pointer">Advanced: publish directly from this page with a GitHub token</summary>
+        <div class="grid2" style="margin-top:10px">
+          <label class="field" style="min-width:280px">GitHub token (classic <code>repo</code> or fine-grained Contents read/write + Actions read/write)
+            <input id="token" type="password" placeholder="ghp_… (stored only in this browser if you tick Remember)" autocomplete="off">
+          </label>
+          <label class="field" style="justify-content:center">
+            <span class="note"><label><input type="checkbox" id="remember"> remember token in this browser (localStorage)</label></span>
+          </label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btn-publish">🚀 Publish corrections &amp; start re-dub</button>
+          <span id="publish-status" class="status"></span>
+        </div>
+        <div id="success-box" class="hidden"></div>
+        <div class="note" style="margin-top:8px">This saves the corrected JSON to <code>reviews/</code> in the repo and starts <b>Translate video</b> with <code>transcript_url</code>, so Gemini transcription/translation is skipped and only TTS + mux run.</div>
+      </details>
     </div>
   </div>
 </div>
@@ -520,6 +533,9 @@ function buildCorrectedTranscript(){
     source_language: transcript.source_language || 'auto',
     mode: 'dub',
     duration: Number(transcript.duration) || 0,
+    voice_speed: Math.max(0.8, Math.min(2, Number($('#voice-speed').value) || 1.2)),
+    original_volume: Math.max(0, Math.min(1, Number($('#orig-vol').value) || 0)),
+    burn_subtitles: $('#burn-subs').checked,
     detect_speakers: true,
     speaker_count: Math.max(1, speakerIds().length),
     voices: JSON.parse(JSON.stringify(transcript.voices || {})),
@@ -551,6 +567,36 @@ $('#btn-copy').addEventListener('click', async () => {
     await navigator.clipboard.writeText(JSON.stringify(buildCorrectedTranscript(), null, 2));
     toast('Corrected JSON copied');
   } catch (e) { toast('Clipboard unavailable — use Download'); }
+});
+
+// ---- publish via @Alphpost_bot (no GitHub token needed) ----
+$('#btn-bot').addEventListener('click', async () => {
+  const st = $('#bot-status');
+  if (!transcript || !transcript.segments.length) { setStatus(st, 'Load a transcript first.', 'err'); return; }
+  const videoUrl = $('#video-url').value.trim() || transcript.video_url || '';
+  if (!videoUrl) { setStatus(st, 'Fill in the original video URL (step 2).', 'err'); $('#video-url').focus(); return; }
+  if (transcript.segments.some(s => !isValid(s))) {
+    setStatus(st, 'Some sentences have an empty translation or end time ≤ start time. Fix the red rows first.', 'err'); return;
+  }
+  const tag = safeTag($('#tag').value || ('edit-' + Date.now()));
+  $('#tag').value = tag;
+  const speed = Math.max(0.8, Math.min(2, Number($('#voice-speed').value) || 1.2));
+  const out = buildCorrectedTranscript();
+  const base = (transcript.target_code || 'dub') + '-corrected-transcript.json';
+  downloadText(base, JSON.stringify(out, null, 2));
+  const caption = '/publish ' + videoUrl + ' tag=' + tag + ' speed=' + speed;
+  let copied = false;
+  try { await navigator.clipboard.writeText(caption); copied = true; } catch (e) {}
+  if (copied) {
+    setStatus(st, 'JSON downloaded ✓  Caption copied ✓  Now send the .json file to @Alphpost_bot and paste the caption.', 'ok');
+    toast('JSON downloaded + caption copied');
+  } else {
+    setStatus(st, 'JSON downloaded ✓  Send the file to @Alphpost_bot with caption: ' + caption, 'ok');
+    toast('JSON downloaded — copy the caption from here');
+  }
+});
+$('#btn-open-bot').addEventListener('click', () => {
+  window.open('https://t.me/Alphpost_bot', '_blank', 'noopener');
 });
 
 // ---- original video preview ----
