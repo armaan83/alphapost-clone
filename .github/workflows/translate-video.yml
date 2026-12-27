@@ -465,9 +465,27 @@ jobs:
         if: env.TG_TOKEN != '' && env.TG_CHAT != ''
         env:
           TITLE: ${{ inputs.title }}
+          TAG: ${{ inputs.tag }}
           RELEASE_URL: https://github.com/${{ github.repository }}/releases/tag/translate-${{ inputs.tag }}
-          REVIEW_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/review.html
         run: |
+          python - <<'PY' > /tmp/tg_body.json
+          import json, os, urllib.parse
+          repo = os.environ.get('GITHUB_REPOSITORY') or 'armaan83/alphapost-clone'
+          owner, name = repo.split('/', 1)
+          raw_tag = os.environ.get('TAG') or 'run'
+          tag = ''.join(c if (c.isalnum() or c in '-_.') else '-' for c in raw_tag).strip('-') or 'run'
+          transcript_url = f'https://raw.githubusercontent.com/{repo}/main/docs/transcripts/{tag}.json'
+          review_link = f'https://{owner}.github.io/{name}/review.html?t=' + urllib.parse.quote(transcript_url, safe='')
+          body = {
+              'chat_id': os.environ['TG_CHAT'],
+              'text': '🌐 Translated: ' + (os.environ.get('TITLE') or '') + '\n'
+                      + (os.environ.get('RELEASE_URL') or '') + '\n\n'
+                      + 'Tap Re-edit to fix speakers or lines, then send the JSON to @Alphpost_bot.',
+              'disable_web_page_preview': True,
+              'reply_markup': {'inline_keyboard': [[{'text': '✏️ Re-edit dub', 'url': review_link}]]},
+          }
+          print(json.dumps(body, ensure_ascii=False))
+          PY
           curl -sS -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             -H 'Content-Type: application/json' \
-            -d "$(python -c 'import json,os; print(json.dumps({"chat_id":os.environ["TG_CHAT"],"text":"🌐 Translated: "+os.environ["TITLE"]+"\n"+os.environ["RELEASE_URL"]+"\n✏️ Fix speakers / lines: "+os.environ.get("REVIEW_URL",""),"disable_web_page_preview":True}))')"
+            --data-binary @/tmp/tg_body.json
